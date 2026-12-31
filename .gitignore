@@ -1,0 +1,18 @@
+# 密钥与环境变量
+.env
+.env.*
+!.env.example
+
+# 含 API Key 的本地模型配置与战绩数据
+data/models.json
+data/history.json
+data/*.bak
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.log
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
