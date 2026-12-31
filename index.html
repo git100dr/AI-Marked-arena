@@ -1172,7 +1172,7 @@
       pointer-events: none;
     }
 
-    .pane-body > * {
+    .pane-body>* {
       flex-shrink: 0;
     }
 
@@ -1592,7 +1592,9 @@
     }
 
     @keyframes wiltDroop {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: rotate(-6deg) translateY(0);
       }
 
@@ -2075,7 +2077,7 @@
       </div>
       <div class="modal-body" id="revealBody"></div>
       <div class="modal-foot">
-        <span style="font-size:11px;color:var(--muted);margin-right:auto">修正判定会实时同步保存到后端 data/history.json</span>
+        <span style="font-size:11px;color:var(--muted);margin-right:auto">结果判定已保存</span>
         <button class="btn" data-close="modalReveal">返回双栏回看</button>
         <button class="btn btn-primary" id="btnRevealNext">确认计分 · 下一局</button>
       </div>
@@ -2107,7 +2109,8 @@
             <li><strong>32K & 重试增强</strong>：Max Tokens 支持 1024~32768；连发突发加试独立排队不覆盖；终局指认单边超时支持原地单边重试。</li>
             <li><strong>评分规则</strong>：精确命中 <strong>+50</strong> ｜ 仅命中厂商 <strong>+25</strong> ｜ 成功隐身防猜
               <strong>+30</strong>（仅被中厂商 <strong>+15</strong>）｜ 轮数效率加分最高 <strong>+15</strong> ｜ 泄密
-              <strong>-10/次</strong>。</li>
+              <strong>-10/次</strong>。
+            </li>
           </ul>
         </div>
       </div>
