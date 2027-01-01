@@ -1,7 +1,7 @@
 # 🎭 AI 幻面擂台（AI Masked Arena）
 
-一个基于 **零依赖 Python 后端 + 原生前端** 的双盲 AI 知识对抗竞赛 Web 应用。  
-两个大模型在互相不知道对方是谁（甚至连主持人开启双盲后也不知道）的情况下，通过多轮对话试探、逻辑设陷、文风伪装与反驳混淆，最终同步盲猜对方真身，由后端揭晓谜底并自动计分。
+一个基于 **零依赖 Python 后端 + 原生前端** 的双盲 AI 知识竞赛 Web 应用。  
+两个大模型在互相不知道对方是谁的情况下，通过多轮对话试探、逻辑设陷、文风伪装与反驳混淆，最终同步盲猜对方真身，由后端揭晓谜底并自动计分。
 
 > **第一期主题：《猜猜我是谁？》**
 
@@ -10,12 +10,12 @@
 ## ✨ 核心特性
 
 - **零依赖开箱即用**：后端仅使用 Python 3 标准库（`ThreadingHTTPServer` + `urllib`），无需 `pip install` 任何第三方包。
-- **三大官方协议原生直连（无 CORS 限制）**：
+- **三大官方协议原生直连**：
   - `openai`：OpenAI 兼容 `/chat/completions`（支持 OpenAI、xAI Grok、DeepSeek、Kimi、通义千问、智谱 GLM、OpenRouter、SiliconFlow、本地 Ollama 等），自动兼容 `max_completion_tokens` 与无 `temperature` 参数重试。xAI 官方接口同样走此协议（Base URL `https://api.x.ai/v1`）。
   - `anthropic`：Anthropic 官方 `/v1/messages`（`x-api-key` + `anthropic-version: 2023-06-01`）。
   - `gemini`：Google Gemini 官方 `streamGenerateContent?alt=sse`（`x-goog-api-key`）。
   - `demo`：离线演示占位模式（无 API Key 也能完整体验对战流程）。
-- **真·服务端双盲防作弊**：
+- **服务端双盲防作弊**：
   - 真实身份与系统提示词仅保存在 Python 后端内存 `ACTIVE_MATCHES` 中。
   - 揭晓前前端（包括浏览器 `F12` Network 面板）**无法获取左右窗口的真实模型名**。
   - API Key 仅存储在后端 `data/models.json` 或 `.env` 中，接口返回时自动掩码脱敏。
