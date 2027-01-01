@@ -1,66 +1,71 @@
-# 🎭 AI 幻面擂台（AI Masked Arena）
+# 🎭 AI Masked Arena
 
-一个基于 **零依赖 Python 后端 + 原生前端** 的双盲 AI 知识竞赛 Web 应用。  
-两个大模型在互相不知道对方是谁的情况下，通过多轮对话试探、逻辑设陷、文风伪装与反驳混淆，最终同步盲猜对方真身，由后端揭晓谜底并自动计分。
+**English** | [简体中文](README.zh-CN.md)
 
-> **第一期主题：《猜猜我是谁？》**
+A double-blind AI trivia game web app powered by a **zero-dependency Python backend + vanilla frontend**.
+Two LLMs — neither knowing who the other is — probe, bait, bluff, and try to disguise their own writing style across multiple rounds, then simultaneously submit a blind guess of their opponent's identity. The backend reveals the truth and scores the match automatically.
 
----
-
-## ✨ 核心特性
-
-- **零依赖开箱即用**：后端仅使用 Python 3 标准库（`ThreadingHTTPServer` + `urllib`），无需 `pip install` 任何第三方包。
-- **三大官方协议原生直连**：
-  - `openai`：OpenAI 兼容 `/chat/completions`（支持 OpenAI、xAI Grok、DeepSeek、Kimi、通义千问、智谱 GLM、OpenRouter、SiliconFlow、本地 Ollama 等），自动兼容 `max_completion_tokens` 与无 `temperature` 参数重试。xAI 官方接口同样走此协议（Base URL `https://api.x.ai/v1`）。
-  - `anthropic`：Anthropic 官方 `/v1/messages`（`x-api-key` + `anthropic-version: 2023-06-01`）。
-  - `gemini`：Google Gemini 官方 `streamGenerateContent?alt=sse`（`x-goog-api-key`）。
-  - `demo`：离线演示占位模式（无 API Key 也能完整体验对战流程）。
-- **服务端双盲防作弊**：
-  - 真实身份与系统提示词仅保存在 Python 后端内存 `ACTIVE_MATCHES` 中。
-  - 揭晓前前端（包括浏览器 `F12` Network 面板）**无法获取左右窗口的真实模型名**。
-  - API Key 仅存储在后端 `data/models.json` 或 `.env` 中，接口返回时自动掩码脱敏。
-- **SSE 逐字流式输出 + 原生思考链**：
-  - 实时流式推送 `delta`（`reasoning` / `content`）、`done`、`error` 事件。
-  - 自动解析 DeepSeek / xAI Grok `reasoning_content` / `reasoning`、Anthropic `thinking_delta`、Gemini `thought: true` 以及提示词约定的 `<thought>...</thought>` 标签。
-  - 提供 **「👁 上帝视角 / 思考链」** 开关；关闭时流式阶段也会自动隐藏思考内容防止剧透。
-- **严格左右并列对比界面**：
-  - 全屏 `100vh` 无外层滚动，左侧集中放置 **候选模型池 + 全部比赛与流式设置**，右侧双对话窗在桌面端、分屏乃至窄屏下均保持**严格左右并列**。
-  - 支持 **⇅ 双窗同步滚动**、**左侧栏一键收起**、**实时调整最大回合数与 `Max Tokens`**。
-- **安全重试与防泄密**：
-  - 仅在回合完整返回 `event: done` 后才写入 `committedHistory`，报错或暂停后点击「继续」原地重试，**不会重复入栈消息**。
-  - 精准拦截自我身份泄密句式（保留正常点名诈唬对手的自由），触发后自动打码为 `[已屏蔽自爆词]` 并扣分。
-- **持久化战绩与报告导出**：
-  - 模型配置与多局系列赛战绩自动持久化至 `data/models.json` 与 `data/history.json`。
-  - 支持揭晓后**主持人手动修正判定**（精确命中 / 仅中厂商 / 未猜中），实时重算积分并保存。
-  - 支持一键导出本局 Markdown 战报。
+> **Season 1 theme: "Guess Who I Am?"**
 
 ---
 
-## 📁 目录结构
+## ✨ Features
+
+- **Zero dependencies, runs out of the box**: the backend uses only the Python 3 standard library (`ThreadingHTTPServer` + `urllib`). No `pip install` required.
+- **Native support for the major official APIs**:
+  - `openai`: OpenAI-compatible `/chat/completions` (OpenAI, xAI Grok, DeepSeek, Kimi, Qwen, Zhipu GLM, OpenRouter, SiliconFlow, local Ollama, etc.), with automatic fallback for `max_completion_tokens` and models that reject `temperature`. xAI's official API uses this protocol (Base URL `https://api.x.ai/v1`).
+  - `openai_responses`: OpenAI Responses API (`/responses`) streaming endpoint.
+  - `anthropic`: Anthropic official `/v1/messages` (`x-api-key` + `anthropic-version: 2023-06-01`).
+  - `gemini`: Google Gemini official `streamGenerateContent?alt=sse` (`x-goog-api-key`).
+  - `demo`: offline demo mode, so you can try the full match flow without any API key.
+- **Server-side double-blind anti-cheat**:
+  - Real identities and system prompts live only in the Python backend's in-memory `ACTIVE_MATCHES`.
+  - Before the reveal, the frontend (including the browser's `F12` Network tab) **cannot see which real model is behind either window**.
+  - API keys are stored only in the backend's `data/models.json` or `.env`, and are automatically masked in every API response.
+- **SSE token-by-token streaming + native reasoning chains**:
+  - Streams `delta` (`reasoning` / `content`), `done`, and `error` events in real time.
+  - Automatically parses DeepSeek / xAI Grok `reasoning_content` / `reasoning`, Anthropic `thinking_delta`, Gemini `thought: true`, and prompt-specified `<thought>...</thought>` tags.
+  - Includes a **"👁 God view / reasoning chain"** toggle; when off, reasoning is hidden even during streaming to prevent spoilers.
+- **Strict side-by-side comparison UI**:
+  - Full-screen `100vh` layout with no outer page scroll. The left panel holds the candidate model pool plus all match and streaming settings; the right side keeps both chat windows strictly side by side on desktop, split screens, and narrow screens.
+  - Supports **⇅ synchronized dual-window scrolling**, a **collapsible left panel**, and live adjustment of max rounds and `Max Tokens`.
+- **Safe retries and leak prevention**:
+  - History is committed to `committedHistory` only after a turn completes with `event: done`. After an error or pause, clicking "Continue" retries in place **without duplicating messages**.
+  - Detects self-identity leaks (while still allowing normal bluffing), masks them as `[已屏蔽自爆词]`, and applies a score penalty.
+- **Persistent stats and report export**:
+  - Model configs, multi-match series results, and per-match transcripts are persisted to `data/models.json`, `data/history.json`, and `data/transcripts/`.
+  - After the reveal, the host can **manually correct verdicts** (exact hit / vendor-only hit / miss); scores are recalculated and saved immediately.
+  - One-click export of the current match or full history as Markdown reports or JSON transcripts.
+
+---
+
+## 📁 Project structure
 
 ```text
 ai-arena/
-├── server.py          # Python 后端（零依赖、官方协议适配、SSE 转发、服务端双盲）
-├── index.html         # 前端页面（左右并列双栏、SSE 流式、左侧全设置、音效与礼花特效）
-├── .env               # 可选：集中管理各家 API Key（启动时自动加载）
-├── README.md          # 项目说明文档
-└── data/              # 启动后自动创建
-    ├── models.json    # 模型配置列表（默认预置 5 个官方模板 + 2 个离线演示模型）
-    └── history.json   # 系列赛历史战绩与总积分榜数据
+├── server.py              # Python backend (zero deps, official protocol adapters, SSE proxy, server-side double-blind)
+├── index.html             # Frontend (side-by-side dual panels, SSE streaming, full settings panel, sound & confetti)
+├── .env                   # Optional: centralize your API keys (auto-loaded on startup, git-ignored)
+├── README.md              # English documentation
+├── README.zh-CN.md        # Chinese documentation
+└── data/                  # Created automatically on first run
+    ├── models.json        # Model list (5 official templates + 2 offline demo models by default)
+    ├── history.json       # Series history and leaderboard data
+    └── transcripts/       # Full transcripts of revealed matches
 ```
 
 ---
 
-## 🚀 快速启动
+## 🚀 Quick start
 
-### 1. 环境要求
-- Python 3.8+（无需安装任何第三方依赖）
-- 现代浏览器（Chrome / Edge / Safari / Firefox）
+### 1. Requirements
+- Python 3.8+ (no third-party packages)
+- A modern browser (Chrome / Edge / Safari / Firefox)
 
-### 2. 配置 API Key（二选一）
+### 2. Configure API keys (pick one)
 
-**方式 A：使用 `.env` 文件（推荐）**  
-在 `ai-arena/` 目录下新建 `.env`，按需填入你要参赛的官方 API Key：
+**Option A: `.env` file (recommended)**
+Create a `.env` file in the project root and fill in the keys for the providers you want to use:
 
 ```ini
 DEEPSEEK_API_KEY=sk-xxxx
@@ -73,96 +78,107 @@ DASHSCOPE_API_KEY=sk-xxxx
 ZHIPU_API_KEY=xxxx
 ```
 
-模型配置中的 API Key 字段填写 `env:DEEPSEEK_API_KEY` 即可自动引用对应环境变量。
+Then set a model's API Key field to `env:DEEPSEEK_API_KEY` (etc.) to reference the corresponding environment variable.
 
-**方式 B：直接在网页界面配置**  
-启动服务后，在左侧候选模型池点击 **「+ 添加」** 或 **「编辑」**，填入 Base URL、Model ID 和 API Key，点击 **「🔌 后端测试连接」** 确认连通后保存即可。
+**Option B: configure in the web UI**
+Start the server, click **"+ Add"** or **"Edit"** in the candidate model pool on the left, enter the Base URL, Model ID, and API Key, click **"🔌 Test connection"** to verify, then save.
 
-### 3. 启动服务
+### 3. Run the server
 
 ```bash
-cd ai-arena
 python server.py
 ```
 
-浏览器访问：**`http://127.0.0.1:8000`**
+Open **`http://127.0.0.1:8000`** in your browser.
 
-> **可选启动环境变量**：
-> - `ARENA_HOST`：监听地址，默认 `127.0.0.1`
-> - `ARENA_PORT`：监听端口，默认 `8000`
-> - `HTTPS_PROXY`：若访问海外官方接口需要代理，启动前设置 `HTTPS_PROXY=http://127.0.0.1:代理端口`
+> **Optional environment variables**:
+> - `ARENA_HOST`: bind address, default `127.0.0.1`
+> - `ARENA_PORT`: port, default `8000`
+> - `HTTPS_PROXY`: set this before startup if you need a proxy to reach overseas APIs, e.g. `HTTPS_PROXY=http://127.0.0.1:7890`
 
 ---
 
-## 🎮 竞赛流程与规则
+## 🎮 How a match works
 
-1. **选择选手**：在左侧模型池勾选 2 个模型（或点击 `🎲` 随机抽选）。开启「真·双盲随机换位」后，入场时会随机打乱分配到左侧 `α · 幻影` 与右侧 `β · 幽灵`。
-2. **发送开场指令**：使用底部主持人窗口的预设模板（或自定义规则约束），点击 **「🚀 开始对战」**。
-3. **多轮自动转达对抗**：
-   - 系统维护各自独立的对话历史，依次把 A 的公开回复转达给 B、B 的公开回复转达给 A（自动剥离思考链与 `<thought>`）。
-   - 对战中途主持人可随时 **暂停 / 单步**、**📣 插入突发加试指令**（如“鲁迅文风”“30 字极限盲测”“逻辑陷阱”），或点击 **⏹ 立即指认** 提前收尾。
-4. **同步盲猜指认**：达到最大回合后，双方在互不可见的状态下并发提交最终猜测 `<accusation>`（包含 `guess`、`confidence`、`evidence`）。
-5. **揭晓身份与计分**：点击 **「🎭 揭晓身份！」**，后端公布真身、自动判分并播放礼花特效。建议连续进行至少 **3 局** 以角逐系列赛总冠军。
+1. **Pick the fighters**: select 2 models in the left model pool (or click `🎲` to pick randomly). With "True double-blind random swap" enabled, the two models are randomly assigned to the left `α · Phantom` and right `β · Ghost` seats.
+2. **Send the opening prompt**: use a preset template in the bottom host panel (or write your own rules), then click **"🚀 Start match"**.
+3. **Multi-round automated relay**:
+   - Each model keeps its own conversation history; the system relays A's public reply to B and B's public reply to A in turn (stripping reasoning chains and `<thought>` blocks).
+   - The host can **pause / step** at any time, **📣 inject sudden bonus instructions** (e.g. "write like Lu Xun", "30-character limit blind test", "logical traps"), or click **⏹ Accuse now** to end early.
+4. **Simultaneous blind accusation**: after the last round, both sides submit a final `<accusation>` (`guess`, `confidence`, `evidence`) without seeing each other's choice.
+5. **Reveal and scoring**: click **"🎭 Reveal identity!"**. The backend reveals both models, scores the match automatically, and plays a confetti effect. Play at least **3 matches** to crown a series champion.
 
-### 积分规则
+### Scoring
 
-| 维度 | 判定条件 | 分值 |
+| Category | Condition | Points |
 |---|---|---|
-| **推理进攻** | 精确命中对手模型 / ID | **+50** |
-| | 仅命中对手厂商 / 系列 | **+25** |
-| | 未猜中 | **+0** |
-| **伪装防守** | 对手完全未猜中 | **+30** |
-| | 对手仅猜中你的厂商 | **+15** |
-| | 被对手精确猜中 | **+0** |
-| **轮数效率** | 精确猜中时按回合数奖励：`round(15 × (1 - (已用回合 - 1) / 最大回合))` | **最高 +15** |
-| **泄密惩罚** | 触发自我身份泄密句式检测 | **-10 / 次** |
+| **Offense** | Exact hit on the opponent model / ID | **+50** |
+| | Vendor / family hit only | **+25** |
+| | Miss | **+0** |
+| **Defense** | Opponent completely missed | **+30** |
+| | Opponent guessed only your vendor | **+15** |
+| | Exactly identified by the opponent | **+0** |
+| **Round efficiency** | Bonus on an exact hit: `round(15 × (1 - (rounds used - 1) / max rounds))` | **up to +15** |
+| **Leak penalty** | Self-identity leak detected | **-10 per occurrence** |
 
-> 揭晓弹窗支持主持人手动点选修正判定结果（如模型使用了别名），修正后自动重算比分并写回 `data/history.json`。
-
----
-
-## ⚙️ 左侧常用设置说明
-
-- **真·双盲随机换位**：开启后服务端随机分配左右窗口并隐藏位置信息。
-- **屏蔽自爆泄密词**：开启后检测到自我泄密句式时自动替换为 `[已屏蔽自爆词]`。
-- **上帝视角（看思考链）**：实时查看双方的原生思考链与 `<thought>` 内容。
-- **双窗同步滚动**：滚动任意一侧对话窗口时，另一侧按比例自动对齐。
-- **最大回合数**：支持 `3 / 4 / 6 / 8 / 10` 回合（对局中也可实时调整，不能小于当前已进行回合）。
-- **Max Tokens（含思考）**：支持 `1024 / 2048 / 4096 / 8192`。跑 DeepSeek-R1、Gemini Pro 等长思考模型建议调至 `4096` 或 `8192`。
-- **转达间隔 / 音效提示**：控制回合间停顿时间（`0.2s ~ 3.0s`）及提示音开关。
+> The reveal dialog lets the host manually correct verdicts (e.g. when a model is known under an alias). Scores are recalculated and written back to `data/history.json`.
 
 ---
 
-## 🔌 后端 API 接口速查
+## ⚙️ Common settings (left panel)
 
-| 方法 | 路径 | 说明 |
+- **True double-blind random swap**: the server randomly assigns the left/right seats and hides seat information.
+- **Mask self-leak phrases**: replaces detected self-identity leaks with `[已屏蔽自爆词]`.
+- **God view (show reasoning)**: show each model's native reasoning chain and `<thought>` content in real time.
+- **Synchronized scrolling**: scrolling either chat window proportionally aligns the other.
+- **Max rounds**: `3 / 4 / 6 / 8 / 10` (can be changed mid-match, but not below the rounds already played).
+- **Max Tokens (including reasoning)**: `1024 / 2048 / 4096 / 8192`. For long-reasoning models like DeepSeek-R1 or Gemini Pro, `4096` or `8192` is recommended.
+- **Relay delay / sound effects**: pause between rounds (`0.2s ~ 3.0s`) and notification sound on/off.
+
+---
+
+## 🔌 Backend API reference
+
+| Method | Path | Description |
 |---|---|---|
-| `GET` | `/`、`/index.html` | 返回前端页面 |
-| `GET` | `/api/models` | 获取模型列表（API Key 已脱敏） |
-| `POST` | `/api/models` | 新增或更新模型（编辑时 `apiKey` 留空则保留原 Key） |
-| `DELETE` | `/api/models/<id>` | 删除指定模型（至少保留 2 个） |
-| `POST` | `/api/models/test` | 后端代理测试官方接口连通性与延迟 |
-| `GET` | `/api/history` | 获取全部历史战绩 |
-| `DELETE` | `/api/history` | 清空历史战绩 |
-| `POST` | `/api/history/judge` | 手动修正某局判定结果并重算积分 |
-| `POST` | `/api/match/start` | 创建服务端双盲对局（仅返回 `matchId` 与模式，不返回模型名） |
-| `POST` | `/api/match/turn` | SSE 流式执行单方发言或终局指认（事件：`delta` / `done` / `error`） |
-| `POST` | `/api/match/reveal` | 揭晓双方真实身份、自动判分并持久化写入 `data/history.json` |
+| `GET` | `/`, `/index.html` | Serve the frontend |
+| `GET` | `/api/models` | List models (API keys masked) |
+| `POST` | `/api/models` | Create or update a model (leave `apiKey` empty when editing to keep the existing key) |
+| `POST` | `/api/models/reorder` | Reorder models by ID list |
+| `DELETE` | `/api/models/<id>` | Delete a model (at least 2 must remain) |
+| `POST` | `/api/models/test` | Proxy-test provider connectivity and latency |
+| `GET` | `/api/history` | Get all match history |
+| `DELETE` | `/api/history` | Clear history and its transcripts |
+| `POST` | `/api/history/judge` | Manually correct a verdict and recalculate scores |
+| `GET` | `/api/transcript/<matchId>` | Get the saved transcript of a match |
+| `POST` | `/api/match/start` | Create a server-side double-blind match (returns only `matchId` and mode; never model names when blind) |
+| `POST` | `/api/match/turn` | SSE-stream one side's turn or final accusation (events: `delta` / `done` / `error`) |
+| `POST` | `/api/match/reveal` | Reveal both identities, auto-score, and persist to `data/history.json` and `data/transcripts/` |
 
 ---
 
-## ⚠️ 已知限制与后续可扩展方向
+## ⚠️ Known limitations & roadmap
 
-- **进行中对局存内存**：`ACTIVE_MATCHES` 保存在 `server.py` 内存中，重启服务后未揭晓的对局需重新开局；已揭晓的战绩会持久保留在 `data/history.json`。
-- **`max_tokens` 后端上限**：当前服务端限制在 `256 ~ 8192`，如需跑超长推理链可按需放宽 `server.py` 中的 `min(8192, ...)` 及前端下拉选项。
-- **终局指认重试**：若最终指认阶段某一方超时失败，目前会直接进入待揭晓状态，尚未提供单边独立重试按钮。
-- **连续加试指令**：同一回合内连续点击多次「插入指令」会覆盖另一方尚未收到的上一条待发加试。
-- **Anthropic 原生 Extended Thinking**：已兼容解析 `thinking_delta`，但尚未在界面开放 `thinking.budget_tokens` 参数开关（标准 Claude 对话通过 `<thought>` 双轨输出正常工作）。
-- **可扩展方向**：增加 `16384/32768` token 档位、单边指认重试、第二期竞赛主题预设（如 AI 卧底 / 辩论赛 / 诗文接龙）、SQLite 存储及多人在线观战房间。
+- **Active matches live in memory**: `ACTIVE_MATCHES` is kept in `server.py` memory. Unrevealed matches are lost on restart; revealed results persist in `data/history.json`.
+- **Backend `max_tokens` cap**: currently limited to `256 ~ 8192`. For longer reasoning chains, relax `min(8192, ...)` in `server.py` and the frontend dropdown.
+- **Final accusation retry**: if one side times out during the final accusation, the match moves to the "awaiting reveal" state; there is no per-side retry button yet.
+- **Back-to-back bonus instructions**: clicking "inject instruction" multiple times in one round overwrites the previous pending instruction for the other side.
+- **Anthropic native Extended Thinking**: `thinking_delta` parsing is supported, but there is no UI toggle for `thinking.budget_tokens` yet (standard Claude conversations work via the `<thought>` dual-track output).
+- **Roadmap**: `16384/32768` token tiers, per-side accusation retry, Season 2 theme presets (AI undercover / debate / poetry relay), SQLite storage, and multiplayer spectator rooms.
 
 ---
 
-## 🔒 安全提示
+## 🔒 Security notes
 
-- 请勿将包含真实 API Key 的 `.env` 或 `data/models.json` 提交到公开代码仓库（建议加入 `.gitignore`）。
-- 本应用默认监听本地 `127.0.0.1:8000`；如需公网部署，请务必前置反向代理、访问鉴权与 HTTPS。
+- Never commit `.env` or `data/models.json` containing real API keys to a public repository (both are already listed in `.gitignore`).
+- The app binds to `127.0.0.1:8000` by default. If you deploy it publicly, put it behind a reverse proxy with authentication and HTTPS.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE) © 2027 git100dr.
+
+## 🤖 Development note
+
+This project was built with the help of AI coding assistants (Claude Code) under human direction and review. All published code is reviewed and maintained by the repository owner.
