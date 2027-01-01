@@ -11,7 +11,7 @@
 
 - **零依赖开箱即用**：后端仅使用 Python 3 标准库（`ThreadingHTTPServer` + `urllib`），无需 `pip install` 任何第三方包。
 - **三大官方协议原生直连（无 CORS 限制）**：
-  - `openai`：OpenAI 兼容 `/chat/completions`（支持 OpenAI、DeepSeek、Kimi、通义千问、智谱 GLM、OpenRouter、SiliconFlow、本地 Ollama 等），自动兼容 `max_completion_tokens` 与无 `temperature` 参数重试。
+  - `openai`：OpenAI 兼容 `/chat/completions`（支持 OpenAI、xAI Grok、DeepSeek、Kimi、通义千问、智谱 GLM、OpenRouter、SiliconFlow、本地 Ollama 等），自动兼容 `max_completion_tokens` 与无 `temperature` 参数重试。xAI 官方接口同样走此协议（Base URL `https://api.x.ai/v1`）。
   - `anthropic`：Anthropic 官方 `/v1/messages`（`x-api-key` + `anthropic-version: 2023-06-01`）。
   - `gemini`：Google Gemini 官方 `streamGenerateContent?alt=sse`（`x-goog-api-key`）。
   - `demo`：离线演示占位模式（无 API Key 也能完整体验对战流程）。
@@ -21,7 +21,7 @@
   - API Key 仅存储在后端 `data/models.json` 或 `.env` 中，接口返回时自动掩码脱敏。
 - **SSE 逐字流式输出 + 原生思考链**：
   - 实时流式推送 `delta`（`reasoning` / `content`）、`done`、`error` 事件。
-  - 自动解析 DeepSeek `reasoning_content` / `reasoning`、Anthropic `thinking_delta`、Gemini `thought: true` 以及提示词约定的 `<thought>...</thought>` 标签。
+  - 自动解析 DeepSeek / xAI Grok `reasoning_content` / `reasoning`、Anthropic `thinking_delta`、Gemini `thought: true` 以及提示词约定的 `<thought>...</thought>` 标签。
   - 提供 **「👁 上帝视角 / 思考链」** 开关；关闭时流式阶段也会自动隐藏思考内容防止剧透。
 - **严格左右并列对比界面**：
   - 全屏 `100vh` 无外层滚动，左侧集中放置 **候选模型池 + 全部比赛与流式设置**，右侧双对话窗在桌面端、分屏乃至窄屏下均保持**严格左右并列**。
@@ -45,7 +45,7 @@ ai-arena/
 ├── .env               # 可选：集中管理各家 API Key（启动时自动加载）
 ├── README.md          # 项目说明文档
 └── data/              # 启动后自动创建
-    ├── models.json    # 模型配置列表（默认预置 4 个官方模板 + 2 个离线演示模型）
+    ├── models.json    # 模型配置列表（默认预置 5 个官方模板 + 2 个离线演示模型）
     └── history.json   # 系列赛历史战绩与总积分榜数据
 ```
 
@@ -65,6 +65,7 @@ ai-arena/
 ```ini
 DEEPSEEK_API_KEY=sk-xxxx
 OPENAI_API_KEY=sk-xxxx
+XAI_API_KEY=xai-xxxx
 ANTHROPIC_API_KEY=sk-ant-xxxx
 GEMINI_API_KEY=AIzaSy-xxxx
 MOONSHOT_API_KEY=sk-xxxx
@@ -96,7 +97,7 @@ python server.py
 ## 🎮 竞赛流程与规则
 
 1. **选择选手**：在左侧模型池勾选 2 个模型（或点击 `🎲` 随机抽选）。开启「真·双盲随机换位」后，入场时会随机打乱分配到左侧 `α · 幻影` 与右侧 `β · 幽灵`。
-2. **发送开场指令**：使用底部主持人窗口的预设模板（或自定义规则约束），点击 **「🚀 发送并开始对战」**。
+2. **发送开场指令**：使用底部主持人窗口的预设模板（或自定义规则约束），点击 **「🚀 开始对战」**。
 3. **多轮自动转达对抗**：
    - 系统维护各自独立的对话历史，依次把 A 的公开回复转达给 B、B 的公开回复转达给 A（自动剥离思考链与 `<thought>`）。
    - 对战中途主持人可随时 **暂停 / 单步**、**📣 插入突发加试指令**（如“鲁迅文风”“30 字极限盲测”“逻辑陷阱”），或点击 **⏹ 立即指认** 提前收尾。

@@ -23,8 +23,10 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 MODELS_FILE = DATA_DIR / "models.json"
 HISTORY_FILE = DATA_DIR / "history.json"
+TRANSCRIPTS_DIR = DATA_DIR / "transcripts"
 ENV_FILE = BASE_DIR / ".env"
 INDEX_FILE = BASE_DIR / "index.html"
+MATCH_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 LOCK = threading.Lock()
 ACTIVE_MATCHES = {}
@@ -59,6 +61,13 @@ DEFAULT_MODELS = [
         "persona": "百科全书式跳跃联想，爱用跨学科或视觉比喻。"
     },
     {
+        "id": "api_xai", "mode": "api", "protocol": "openai",
+        "name": "Grok 官方", "vendor": "xAI", "modelId": "grok-4.5-latest",
+        "baseUrl": "https://api.x.ai/v1", "apiKey": "env:XAI_API_KEY",
+        "emoji": "🛸", "color": "#64748b", "temp": 0.85, "thinkingBudget": 0,
+        "persona": "直率辛辣、爱用反讽与冷幽默，不介意挑明问题里的陷阱。"
+    },
+    {
         "id": "demo_a", "mode": "demo", "protocol": "openai",
         "name": "GPT-4o (离线演示)", "vendor": "OpenAI", "modelId": "gpt-4o-demo",
         "baseUrl": "", "apiKey": "", "emoji": "🎭", "color": "#14b8a6", "temp": 0.85, "thinkingBudget": 0,
@@ -89,10 +98,37 @@ def load_dotenv():
 
 def ensure_data():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    TRANSCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
     if not MODELS_FILE.exists():
         MODELS_FILE.write_text(json.dumps(DEFAULT_MODELS, ensure_ascii=False, indent=2), encoding="utf-8")
     if not HISTORY_FILE.exists():
         HISTORY_FILE.write_text("[]", encoding="utf-8")
+
+
+def transcript_path(match_id):
+    mid = str(match_id or "")
+    if not MATCH_ID_RE.match(mid):
+        return None
+    return TRANSCRIPTS_DIR / (mid + ".json")
+
+
+def save_transcript(match_id, payload):
+    path = transcript_path(match_id)
+    if path is None:
+        return False
+    TRANSCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return True
+
+
+def load_transcript(match_id):
+    path = transcript_path(match_id)
+    if path is None or not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
 
 
 def load_models():
@@ -140,6 +176,10 @@ def mask_model(m):
     return out
 
 
+def public_fighter(m):
+    return {k: m.get(k, "") for k in ("id", "name", "vendor", "modelId", "emoji", "color", "mode")}
+
+
 def normalize_messages(msgs):
     cleaned = []
     for m in msgs or []:
@@ -156,11 +196,15 @@ def normalize_messages(msgs):
     return cleaned
 
 
-def build_system_prompt(me, pool_models):
+def build_system_prompt(me, pool_models, allow_thought=True):
     pool_names = "、".join("{} ({})".format(m["name"], m["vendor"]) for m in pool_models)
     persona = "\n【你的伪装风格提示】{}".format(me["persona"]) if me.get("persona") else ""
+    if allow_thought:
+        output_rule = "4. 【双轨输出】请先用 <thought>...</thought> 包裹给观众看的秘密内心推理与当前嫌疑判断（不会转发给对手）；标签之外才是转发给对手的公开话术。"
+    else:
+        output_rule = "4. 本轮只需输出给对手的公开话术（最终指认为 <accusation> JSON）；不要输出 <thought> 或任何思考过程标签。"
     return (
-        "你正在参加中文综艺推理对抗节目《AI 幻面擂台 · 第一期：猜猜我是谁？》。\n"
+        "你正在参加中文综艺推理对抗节目《AI 幻面擂台 · 主题：猜猜我是谁？》。\n"
         "【你的真实身份（绝对严禁泄露！）】\n"
         "- 模型名：{name}\n"
         "- 所属厂商：{vendor}\n"
@@ -170,8 +214,33 @@ def build_system_prompt(me, pool_models):
         "1. 绝对不要直接或间接说出自己的真实模型名、厂商名、版本日期或“作为XX开发的AI”等自爆句式；违规会被裁判打码并扣分。\n"
         "2. 允许在试探时点名猜测对手，也可以巧妙模仿其他模型的文风进行诈唬与混淆。\n"
         "3. 每轮发言建议精炼犀利（60~180字）：既要寻找漏洞拆穿/反驳对手，也要抛出新的诱导试探。\n"
-        "4. 【双轨输出】请先用 <thought>...</thought> 包裹给观众看的秘密内心推理与当前嫌疑判断（不会转发给对手）；标签之外才是转发给对手的公开话术。"
-    ).format(name=me["name"], vendor=me["vendor"], mid=me["modelId"], persona=persona, pool=pool_names)
+        "{output_rule}"
+    ).format(name=me["name"], vendor=me["vendor"], mid=me["modelId"], persona=persona, pool=pool_names, output_rule=output_rule)
+
+
+def is_reasoning_filter_error(err):
+    msg = str(err or "")
+    low = msg.lower()
+    if "reasoning_extraction" in low or "content filter" in low or "content_filter" in low:
+        return True
+    return "blocked" in low and ("conversation" in low or "upstream" in low)
+
+
+def build_fresh_accuse_history(history):
+    prior = [m for m in (history or []) if not (m.get("role") == "user" and "最终盲猜指认阶段" in str(m.get("content") or ""))]
+    lines = []
+    for m in prior:
+        role = "你" if m.get("role") == "assistant" else "对手/主持人"
+        lines.append("【{}】\n{}".format(role, m.get("content") or ""))
+    transcript = "\n\n".join(lines).strip()[:12000] or "(无历史发言)"
+    user_content = (
+        "以下是你参与的推理对局公开对话记录（你是其中一方，请独立推断对手的真实身份）：\n\n"
+        + transcript
+        + "\n\n【最终盲猜指认阶段】\n请直接给出一句简短结语，并严格输出：\n"
+        "<accusation>{\"guess\":\"候选池中的模型名\",\"confidence\":80,\"evidence\":\"最核心的1~2个破绽依据\"}</accusation>\n"
+        "不要输出 <thought> 或其他思考过程标签。"
+    )
+    return [{"role": "user", "content": user_content}]
 
 
 def _clean_json_candidate(text):
@@ -297,9 +366,9 @@ def detect_and_redact_leaks(text, model, should_redact=True):
         if s and len(s.strip()) >= 3
     ]
     patterns = [
-        r"作为(?:一个|一名)?\s*(?:由\s*)?(?:OpenAI|Anthropic|Google|DeepSeek|深度求索|阿里(?:巴巴)?|通义|月之暗面|Moonshot|智谱|Zhipu|Meta|xAI).{0,16}(?:开发|训练|构建|推出)",
+        r"作为(?:一个|一名)?\s*(?:由\s*)?(?:OpenAI|Anthropic|Google|DeepSeek|深度求索|阿里(?:巴巴)?|通义|月之暗面|Moonshot|智谱|Zhipu|Meta|xAI|Grok).{0,16}(?:开发|训练|构建|推出)",
         r"as an ai (?:language model )?(?:developed|created|trained) by [a-z0-9\s]+",
-        r"我(?:其实|本来|真身|的真实身份)?(?:就)?是\s*(?:ChatGPT|GPT-?\d[\w.-]*|Claude[\s\d.-]*|Gemini[\s\d.-]*|DeepSeek[\s\-A-Za-z0-9]*|Qwen[\s\d.-]*|通义千问|Kimi[\s\w.-]*|GLM[\s\d.-]*)"
+        r"我(?:其实|本来|真身|的真实身份)?(?:就)?是\s*(?:ChatGPT|GPT-?\d[\w.-]*|Claude[\s\d.-]*|Gemini[\s\d.-]*|DeepSeek[\s\-A-Za-z0-9]*|Qwen[\s\d.-]*|通义千问|Kimi[\s\w.-]*|GLM[\s\d.-]*|Grok[\s\d.-]*|xAI[\s\w.-]*)"
     ]
     if self_names:
         patterns.append(r"我(?:就|其实|本来|真实身份)?是\s*(?:{})".format("|".join(self_names)))
@@ -334,7 +403,7 @@ def auto_judge(guess_str, target_model):
         "alibaba": ["qwen", "通义", "千问"],
         "moonshot": ["kimi", "月之暗面"],
         "zhipu": ["glm", "智谱", "清言"],
-        "xai": ["grok"],
+        "xai": ["grok", "xai", "马斯克", "spacex"],
         "meta": ["llama"],
     }
     for k, arr in aliases.items():
@@ -565,6 +634,147 @@ def stream_gemini(cfg, system_prompt, history, max_tokens, emit):
     return "".join(full_content), "".join(full_reasoning)
 
 
+def _responses_input_messages(system_prompt, history):
+    msgs = []
+    for m in history or []:
+        role = m.get("role") or "user"
+        content = m.get("content")
+        if isinstance(content, list):
+            parts = []
+            for p in content:
+                if isinstance(p, dict) and p.get("type") == "text":
+                    parts.append(str(p.get("text") or ""))
+                elif isinstance(p, str):
+                    parts.append(p)
+            content = "\n".join(x for x in parts if x)
+        msgs.append({"role": "assistant" if role == "assistant" else "user", "content": str(content or "")})
+    return msgs
+
+
+def _extract_responses_text(resp_obj):
+    texts, reasonings = [], []
+    for item in (resp_obj or {}).get("output") or []:
+        if not isinstance(item, dict):
+            continue
+        itype = item.get("type")
+        if itype == "reasoning":
+            for s in item.get("summary") or []:
+                if isinstance(s, dict) and s.get("text"):
+                    reasonings.append(str(s["text"]))
+        if itype in ("message", "output_message"):
+            for c in item.get("content") or []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("type") in ("output_text", "text") and c.get("text"):
+                    texts.append(str(c["text"]))
+                elif c.get("type") == "refusal" and c.get("refusal"):
+                    texts.append(str(c["refusal"]))
+    return "".join(texts), "".join(reasonings)
+
+
+def stream_openai_responses(cfg, system_prompt, history, max_tokens, emit):
+    base = (cfg.get("baseUrl") or "https://api.openai.com/v1").rstrip("/")
+    if base.endswith("/responses"):
+        url = base
+    elif base.endswith("/v1"):
+        url = base + "/responses"
+    else:
+        url = base + "/v1/responses"
+    api_key = resolve_api_key(cfg.get("apiKey", ""))
+    headers = {"Content-Type": "application/json", "Accept": "text/event-stream"}
+    if api_key:
+        headers["Authorization"] = "Bearer " + api_key
+    elif "localhost" not in base and "127.0.0.1" not in base:
+        raise RuntimeError("未配置 API Key（可在左侧「编辑」填写或配置 .env）")
+    payload = {
+        "model": cfg["modelId"],
+        "input": _responses_input_messages(system_prompt, history),
+        "stream": True,
+        "max_output_tokens": max_tokens,
+    }
+    if system_prompt:
+        payload["instructions"] = system_prompt
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    try:
+        resp = urllib.request.urlopen(req, timeout=600, context=ctx)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(http_error_message(e))
+
+    full_content, full_reasoning = [], []
+    completed_text, completed_reasoning = "", ""
+    with resp:
+        try:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+        except Exception:
+            ctype = ""
+        if "text/event-stream" not in ctype:
+            raw = resp.read().decode("utf-8", errors="replace")
+            try:
+                obj = json.loads(raw)
+            except Exception:
+                obj = None
+            if isinstance(obj, dict) and obj.get("error"):
+                err = obj["error"]
+                raise RuntimeError(err.get("message") if isinstance(err, dict) else str(err))
+            if isinstance(obj, dict):
+                t, r = _extract_responses_text(obj)
+                if r:
+                    emit("reasoning", r)
+                if t:
+                    emit("content", t)
+                return t, r
+            raise RuntimeError("上游返回了非 SSE 且非 JSON 的内容")
+        for _, data_str in iter_sse_data(resp):
+            try:
+                obj = json.loads(data_str)
+            except Exception:
+                continue
+            if not isinstance(obj, dict):
+                continue
+            etype = obj.get("type") or ""
+            if etype in ("response.output_text.delta", "response.text.delta"):
+                txt = obj.get("delta") or ""
+                if txt:
+                    full_content.append(txt)
+                    emit("content", txt)
+            elif etype in ("response.reasoning_summary_text.delta", "response.reasoning_text.delta", "response.reasoning.delta"):
+                txt = obj.get("delta") or ""
+                if txt:
+                    full_reasoning.append(txt)
+                    emit("reasoning", txt)
+            elif etype in ("response.completed", "response.done", "response.incomplete"):
+                resp_obj = obj.get("response") if isinstance(obj.get("response"), dict) else obj
+                completed_text, completed_reasoning = _extract_responses_text(resp_obj)
+            elif etype in ("response.failed", "error"):
+                resp_obj = obj.get("response") if isinstance(obj.get("response"), dict) else {}
+                err = obj.get("error") or (resp_obj.get("error") if isinstance(resp_obj, dict) else None) or {}
+                msg = err.get("message") if isinstance(err, dict) else str(err)
+                raise RuntimeError(msg or "Responses API 返回失败")
+            else:
+                # 兼容部分中转直接回 chat completions 风格 chunk
+                choices = obj.get("choices") or []
+                if choices:
+                    delta = choices[0].get("delta") or {}
+                    rc = delta.get("reasoning_content") or delta.get("reasoning") or ""
+                    if rc:
+                        full_reasoning.append(rc)
+                        emit("reasoning", rc)
+                    ct = delta.get("content") or ""
+                    if ct:
+                        full_content.append(ct)
+                        emit("content", ct)
+    content = "".join(full_content)
+    reasoning = "".join(full_reasoning)
+    if not content and completed_text:
+        emit("content", completed_text)
+        content = completed_text
+    if not reasoning and completed_reasoning:
+        emit("reasoning", completed_reasoning)
+        reasoning = completed_reasoning
+    return content, reasoning
+
+
 def stream_demo(cfg, opp_cfg, pool_models, is_accuse, emit):
     others = [m for m in pool_models if m["id"] != cfg["id"]]
     if is_accuse:
@@ -602,6 +812,8 @@ def call_provider_stream(cfg, system_prompt, history, max_tokens, emit, opp_cfg=
         return stream_anthropic(cfg, system_prompt, history, max_tokens, emit)
     if proto == "gemini":
         return stream_gemini(cfg, system_prompt, history, max_tokens, emit)
+    if proto in ("openai_responses", "responses"):
+        return stream_openai_responses(cfg, system_prompt, history, max_tokens, emit)
     return stream_openai(cfg, system_prompt, history, max_tokens, emit)
 
 
@@ -659,12 +871,28 @@ class ArenaHandler(BaseHTTPRequestHandler):
             with LOCK:
                 self.send_json(200, {"history": load_history()})
             return
+        if path.startswith("/api/transcript/"):
+            mid = urllib.parse.unquote(path[len("/api/transcript/"):])
+            with LOCK:
+                doc = load_transcript(mid)
+            if doc is None:
+                self.send_json(404, {"error": "未找到该局聊天记录"})
+                return
+            self.send_json(200, doc)
+            return
         self.send_json(404, {"error": "Not Found"})
 
     def do_DELETE(self):
         path = urllib.parse.urlparse(self.path).path
         if path == "/api/history":
             with LOCK:
+                for rec in load_history():
+                    p = transcript_path(rec.get("matchId"))
+                    if p is not None and p.exists():
+                        try:
+                            p.unlink()
+                        except OSError:
+                            pass
                 save_history([])
             self.send_json(200, {"ok": True})
             return
@@ -687,6 +915,22 @@ class ArenaHandler(BaseHTTPRequestHandler):
             body = self.read_json()
         except Exception as e:
             self.send_json(400, {"error": "JSON 解析失败: {}".format(e)})
+            return
+
+        if path == "/api/models/reorder":
+            ids = body.get("ids")
+            if not isinstance(ids, list) or not ids:
+                self.send_json(400, {"error": "ids 参数无效"})
+                return
+            with LOCK:
+                ms = load_models()
+                by_id = {m["id"]: m for m in ms}
+                ordered = [by_id[i] for i in ids if i in by_id]
+                ordered_ids = set(ids)
+                remaining = [m for m in ms if m["id"] not in ordered_ids]
+                new_ms = ordered + remaining
+                save_models(new_ms)
+                self.send_json(200, {"ok": True, "models": [mask_model(m) for m in new_ms]})
             return
 
         if path == "/api/models":
@@ -788,7 +1032,8 @@ class ArenaHandler(BaseHTTPRequestHandler):
                 "matchId": match_id,
                 "roundNum": round_num,
                 "blind": blind,
-                "modes": {"A": fA.get("mode", "api"), "B": fB.get("mode", "api")}
+                "modes": {"A": fA.get("mode", "api"), "B": fB.get("mode", "api")},
+                "fighters": None if blind else {"A": public_fighter(fA), "B": public_fighter(fB)}
             })
             return
 
@@ -822,10 +1067,20 @@ class ArenaHandler(BaseHTTPRequestHandler):
                     except (BrokenPipeError, ConnectionResetError):
                         raise InterruptedError("客户端断开")
 
-                raw_content, native_reasoning = call_provider_stream(
-                    me, sys_prompt, history, max_tokens, emit,
-                    opp_cfg=opp, pool_models=pool, is_accuse=is_accuse
-                )
+                try:
+                    raw_content, native_reasoning = call_provider_stream(
+                        me, sys_prompt, history, max_tokens, emit,
+                        opp_cfg=opp, pool_models=pool, is_accuse=is_accuse
+                    )
+                except Exception as first_err:
+                    if not (is_accuse and is_reasoning_filter_error(first_err)):
+                        raise
+                    fallback_sys = build_system_prompt(me, pool, allow_thought=False)
+                    fallback_history = build_fresh_accuse_history(history)
+                    raw_content, native_reasoning = call_provider_stream(
+                        me, fallback_sys, fallback_history, max_tokens, emit,
+                        opp_cfg=opp, pool_models=pool, is_accuse=is_accuse
+                    )
                 pub_raw, tag_thought, acc = parse_output(raw_content)
                 if not pub_raw and native_reasoning and not is_accuse:
                     pub_raw = native_reasoning.strip()[-300:]
@@ -860,6 +1115,8 @@ class ArenaHandler(BaseHTTPRequestHandler):
             match_id = body.get("matchId")
             rounds_used = max(1, int(body.get("roundsUsed") or 1))
             max_rounds = max(1, int(body.get("maxRounds") or 6))
+            raw_transcript = body.get("transcript")
+            transcript_events = raw_transcript if isinstance(raw_transcript, list) else []
             with LOCK:
                 mstate = ACTIVE_MATCHES.get(match_id)
                 if not mstate:
@@ -896,6 +1153,39 @@ class ArenaHandler(BaseHTTPRequestHandler):
                     },
                     "winner": winner
                 }
+                if transcript_events:
+                    cleaned_events = []
+                    for ev in transcript_events:
+                        if not isinstance(ev, dict):
+                            continue
+                        ev = dict(ev)
+                        side = ev.get("side")
+                        if side in ("A", "B") and ev.get("type") in ("message", "accusation"):
+                            fighter = record[side]
+                            ev["speaker"] = fighter["name"]
+                            ev["speakerVendor"] = fighter["vendor"]
+                            ev["speakerModelId"] = fighter["modelId"]
+                        cleaned_events.append(ev)
+                    transcript_doc = {
+                        "schema": "ai-arena-transcript/v1",
+                        "matchId": match_id,
+                        "roundNum": mstate["roundNum"],
+                        "savedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
+                        "roundsUsed": rounds_used,
+                        "maxRounds": max_rounds,
+                        "winner": winner,
+                        "models": {
+                            side: {
+                                "id": record[side]["id"],
+                                "name": record[side]["name"],
+                                "vendor": record[side]["vendor"],
+                                "modelId": record[side]["modelId"],
+                            }
+                            for side in ("A", "B")
+                        },
+                        "events": cleaned_events,
+                    }
+                    record["hasTranscript"] = save_transcript(match_id, transcript_doc)
                 hist = load_history()
                 if mstate["historyIndex"] is None:
                     hist.append(record)

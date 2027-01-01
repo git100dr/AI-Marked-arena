@@ -118,12 +118,12 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 18px;
       background: linear-gradient(135deg, var(--cyan), var(--pink));
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -132,7 +132,7 @@
     }
 
     .ep-tag {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 1.5px 7px;
       border-radius: 99px;
@@ -142,7 +142,7 @@
     }
 
     .srv-tag {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 99px;
@@ -166,7 +166,7 @@
     }
 
     .pill {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 99px;
@@ -299,7 +299,7 @@
     .btn {
       padding: 6px 11px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text);
       background: rgba(255, 255, 255, 0.06);
@@ -338,7 +338,7 @@
 
     .btn-sm {
       padding: 4px 8px;
-      font-size: 11px;
+      font-size: 12px;
       border-radius: 7px;
     }
 
@@ -398,14 +398,14 @@
     }
 
     .side-title {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #dbe6ff;
     }
 
     .pick-hint {
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       background: rgba(255, 255, 255, 0.03);
       border: 1px dashed var(--border);
@@ -447,6 +447,30 @@
       border-color: var(--pink);
     }
 
+    .model-card.dragging {
+      opacity: 0.4;
+    }
+
+    .model-card.drag-over {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 0 1px var(--cyan);
+    }
+
+    .mc-drag {
+      flex-shrink: 0;
+      cursor: grab;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: -2px;
+      user-select: none;
+      padding: 2px 1px;
+    }
+
+    .mc-drag:active {
+      cursor: grabbing;
+    }
+
     .mc-top {
       display: flex;
       align-items: center;
@@ -461,7 +485,7 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 14px;
+      font-size: 15px;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
@@ -572,7 +596,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #dbe6ff;
       padding-bottom: 4px;
@@ -594,7 +618,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
       color: #c7d6f5;
       gap: 6px;
     }
@@ -610,7 +634,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2px 5px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     .switch {
@@ -690,7 +714,7 @@
     }
 
     .turn-meter {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--muted);
       white-space: nowrap;
     }
@@ -767,7 +791,7 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       background: radial-gradient(circle at 30% 30%, #2a3b68, #0f162b);
@@ -779,7 +803,7 @@
     }
 
     .fighter-name {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -787,7 +811,7 @@
     }
 
     .fighter-sub {
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -803,7 +827,7 @@
     }
 
     .status-chip {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       padding: 2px 7px;
       border-radius: 99px;
@@ -857,7 +881,7 @@
     .msg {
       border-radius: 11px;
       padding: 9px 11px;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.58;
       animation: fadeUp 0.2s ease;
       word-break: break-word;
@@ -869,7 +893,7 @@
       background: rgba(255, 202, 69, 0.08);
       border: 1px solid rgba(255, 202, 69, 0.28);
       color: #ffe8a3;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .msg-self {
@@ -885,7 +909,7 @@
       background: rgba(255, 91, 110, 0.12);
       border: 1px solid rgba(255, 91, 110, 0.42);
       color: #ffc2c9;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .msg-accuse {
@@ -903,7 +927,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--muted);
       margin-bottom: 4px;
       font-weight: 700;
@@ -930,7 +954,7 @@
       border-radius: 7px;
       background: rgba(6, 10, 22, 0.72);
       border-left: 2.5px solid var(--gold);
-      font-size: 11.2px;
+      font-size: 12.2px;
       color: #d6c38c;
       line-height: 1.5;
       max-height: 180px;
@@ -947,7 +971,7 @@
       border-radius: 4px;
       background: rgba(255, 91, 110, 0.26);
       color: #ffb3bc;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid rgba(255, 91, 110, 0.45);
     }
@@ -967,7 +991,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
       background: linear-gradient(135deg, var(--cyan), var(--pink));
       color: #070a14;
@@ -983,7 +1007,7 @@
     }
 
     .relay-arrow {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
       transition: all 0.2s;
     }
@@ -1075,7 +1099,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 99px;
@@ -1110,7 +1134,7 @@
     }
 
     .turn-who {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 99px;
@@ -1145,7 +1169,7 @@
       display: inline-block;
       margin-top: 4px;
       padding: 0 7px;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--gold);
       background: rgba(255, 202, 69, 0.12);
@@ -1186,7 +1210,7 @@
       display: inline-block;
       margin-left: 6px;
       padding: 0 6px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       border-radius: 99px;
       color: var(--muted);
@@ -1214,7 +1238,7 @@
     }
 
     .preset-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--gold);
       white-space: nowrap;
@@ -1222,7 +1246,7 @@
     }
 
     .chip {
-      font-size: 10.5px;
+      font-size: 11.5px;
       padding: 2px 8px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.05);
@@ -1255,7 +1279,7 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 7px 10px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       line-height: 1.45;
       font-family: inherit;
       outline: none;
@@ -1324,7 +1348,7 @@
     }
 
     .modal-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
     }
 
@@ -1358,7 +1382,7 @@
 
     .field label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 4px;
       font-weight: 600;
@@ -1372,7 +1396,7 @@
       background: rgba(6, 10, 22, 0.88);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-family: inherit;
       outline: none;
     }
@@ -1384,7 +1408,7 @@
     }
 
     .hint-note {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: #a7b8dc;
       line-height: 1.5;
       background: rgba(0, 229, 255, 0.06);
@@ -1441,7 +1465,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 900;
       letter-spacing: .5px;
       padding: 3px 11px;
@@ -1490,18 +1514,18 @@
     }
 
     .fx-layer.fx-fw {
-      background: radial-gradient(circle at 84% 16%, rgba(255, 202, 69, 0.2), transparent 32%);
+      background: radial-gradient(circle at 82% 18%, rgba(255, 202, 69, 0.28), transparent 46%);
     }
 
     .fx-ring {
       position: absolute;
       left: var(--x);
       top: var(--y);
-      width: 8px;
-      height: 8px;
-      margin: -4px 0 0 -4px;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
       border-radius: 50%;
-      border: 1.5px solid var(--c);
+      border: 2px solid var(--c);
       opacity: 0;
       animation: fwRing var(--cycle, 2.4s) ease-out var(--delay, 0s) infinite;
     }
@@ -1510,12 +1534,12 @@
       position: absolute;
       left: var(--x);
       top: var(--y);
-      width: 4px;
-      height: 4px;
-      margin: -2px 0 0 -2px;
+      width: 5px;
+      height: 5px;
+      margin: -2.5px 0 0 -2.5px;
       border-radius: 50%;
       background: var(--c);
-      box-shadow: 0 0 7px var(--c);
+      box-shadow: 0 0 9px var(--c), 0 0 18px var(--c);
       opacity: 0;
       animation: fwSpark var(--cycle, 2.4s) ease-out var(--delay, 0s) infinite;
     }
@@ -1549,16 +1573,16 @@
     @keyframes fwRing {
       0% {
         transform: scale(.3);
-        opacity: .8;
+        opacity: .85;
       }
 
-      26% {
-        transform: scale(2.6);
+      28% {
+        transform: scale(3.6);
         opacity: 0;
       }
 
       100% {
-        transform: scale(2.6);
+        transform: scale(3.6);
         opacity: 0;
       }
     }
@@ -1571,7 +1595,7 @@
       position: absolute;
       right: 12px;
       bottom: 8px;
-      font-size: 42px;
+      font-size: 43px;
       line-height: 1;
       opacity: .28;
       filter: grayscale(.25);
@@ -1645,12 +1669,12 @@
       border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 23px;
+      font-size: 24px;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
     }
 
     .reveal-score {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
       color: var(--gold);
       margin-left: auto;
@@ -1669,7 +1693,7 @@
     }
 
     .score-breakdown {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1682,7 +1706,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     th,
@@ -1694,7 +1718,7 @@
 
     th {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -1716,7 +1740,7 @@
       background: rgba(16, 24, 48, 0.96);
       color: #fff;
       border: 1px solid var(--cyan);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -1782,7 +1806,7 @@
       .vs-badge {
         width: 16px;
         height: 16px;
-        font-size: 7px;
+        font-size: 8px;
       }
 
       .host-input-row {
@@ -1794,11 +1818,541 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* 电影化 Canvas 过场：标题与舞台 */
+    .fx-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(7, 14, 34, 0.2) 0%, rgba(2, 4, 13, 0.78) 64%, rgba(1, 2, 8, 0.95) 100%);
+      backdrop-filter: blur(3px) saturate(1.18);
+      -webkit-backdrop-filter: blur(3px) saturate(1.18);
+      isolation: isolate;
+    }
+
+    .fx-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 229, 255, 0.035), transparent 24%, transparent 76%, rgba(255, 61, 154, 0.035)),
+        radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.42) 100%);
+      mix-blend-mode: screen;
+    }
+
+    #shatterFx::before {
+      background:
+        radial-gradient(circle at center, transparent 34%, rgba(255, 174, 48, 0.055) 58%, transparent 76%),
+        radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, 0.46) 100%);
+    }
+
+    .fx-overlay.play {
+      display: block;
+      animation: fxOverlayIn 0.22s ease-out both;
+    }
+
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .fx-title-wrap {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + clamp(142px, 23vh, 205px));
+      z-index: 3;
+      width: min(92vw, 760px);
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      will-change: transform, opacity, filter;
+    }
+
+    .fx-title {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #fff;
+      white-space: nowrap;
+      -webkit-text-stroke: 1px rgba(4, 7, 18, 0.38);
+      paint-order: stroke fill;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 28px rgba(0, 229, 255, 0.78)) drop-shadow(0 0 56px rgba(255, 61, 154, 0.62));
+    }
+
+    .fx-title::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 132%;
+      height: 0.18em;
+      transform: translate(-50%, -50%) scaleX(0.2);
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.58), #fff 46%, #fff 54%, rgba(255, 61, 154, 0.58), transparent);
+      filter: blur(13px);
+      opacity: 0;
+      z-index: -1;
+    }
+
+    .clash-title .fx-title {
+      background: linear-gradient(112deg, #ffffff 5%, #9ff5ff 27%, #ffffff 48%, #ffd2e7 69%, #ffffff 94%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .shatter-title .fx-title {
+      background: linear-gradient(110deg, #fffdf2 4%, #fff3b8 25%, #ffffff 46%, #ffd36b 67%, #fffbe9 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.96)) drop-shadow(0 0 30px rgba(255, 202, 69, 0.88)) drop-shadow(0 0 64px rgba(255, 130, 40, 0.62));
+    }
+
+    .shatter-title .fx-title::before {
+      background: linear-gradient(90deg, transparent, rgba(255, 177, 56, 0.58), #fff8d8 46%, #fff 54%, rgba(255, 109, 76, 0.52), transparent);
+      filter: blur(15px);
+    }
+
+    .clash-title {
+      animation: fxClashTitle 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.49s both;
+    }
+
+    .clash-title .fx-title::before {
+      animation: fxTitleBeam 0.72s ease-out 0.58s both;
+    }
+
+    .shatter-title {
+      animation: fxShatterTitle 0.78s cubic-bezier(0.16, 1, 0.3, 1) 1.16s both;
+    }
+
+    .shatter-title .fx-title::before {
+      animation: fxTitleBeam 0.62s ease-out 1.22s both;
+    }
+
+    .fx-overlay.fx-static .fx-title-wrap {
+      opacity: 1;
+      animation: none !important;
+      transform: translate(-50%, -50%) scale(1);
+      filter: none;
+    }
+
+    .fx-overlay.fx-static .fx-title::before {
+      opacity: 1;
+      transform: translate(-50%, -50%) scaleX(1);
+      animation: none !important;
+    }
+
+    @keyframes fxOverlayIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fxClashTitle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(20px) scale(1.7);
+        filter: blur(14px);
+      }
+
+      22% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0) scale(0.93);
+        filter: blur(0);
+      }
+
+      38% {
+        transform: translate(-50%, -50%) scale(1.055);
+      }
+
+      54% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      78% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-8px) scale(1.035);
+        filter: blur(1.5px);
+      }
+    }
+
+    @keyframes fxShatterTitle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(28px) scale(1.85);
+        filter: blur(18px) brightness(1.8);
+      }
+
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0) scale(0.9);
+        filter: blur(0) brightness(1.45);
+      }
+
+      36% {
+        transform: translate(-50%, -50%) scale(1.07);
+        filter: blur(0) brightness(1.12);
+      }
+
+      56% {
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0) brightness(1);
+      }
+
+      80% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-10px) scale(1.045);
+        filter: blur(2px) brightness(1.2);
+      }
+    }
+
+    @keyframes fxTitleBeam {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scaleX(0.12);
+      }
+
+      34% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scaleX(1.08);
+      }
+
+      70% {
+        opacity: 0.72;
+        transform: translate(-50%, -50%) scaleX(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scaleX(1.16);
+      }
+    }
+
+    /* ===== 模型加入擂台特效（幻面徽记） ===== */
+    .join-emblem {
+      --jc: #00e5ff;
+      --jc-rgb: 0, 229, 255;
+      position: fixed;
+      z-index: 960;
+      pointer-events: none;
+      width: 190px;
+      height: 190px;
+      will-change: transform, opacity;
+    }
+
+    .join-emblem.side-B {
+      --jc: #ff3d9a;
+      --jc-rgb: 255, 61, 154;
+    }
+
+    .join-emblem.side-M {
+      --jc: #ffca45;
+      --jc-rgb: 255, 202, 69;
+    }
+
+    .je-aura {
+      position: absolute;
+      left: 50%;
+      top: 95px;
+      width: 230px;
+      height: 230px;
+      margin: -115px 0 0 -115px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--jc-rgb), 0.55) 0%, rgba(var(--jc-rgb), 0.24) 38%, rgba(var(--jc-rgb), 0) 70%);
+      filter: blur(6px);
+      animation: jeAura 1.5s ease-in-out infinite;
+    }
+
+    .je-ring {
+      position: absolute;
+      left: 50%;
+      top: 95px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .je-ring-1 {
+      width: 148px;
+      height: 148px;
+      margin: -74px 0 0 -74px;
+      border: 2px dashed rgba(var(--jc-rgb), 0.85);
+      box-shadow: 0 0 16px rgba(var(--jc-rgb), 0.55), inset 0 0 16px rgba(var(--jc-rgb), 0.35);
+      animation: jeSpin 5s linear infinite;
+    }
+
+    .je-ring-2 {
+      width: 118px;
+      height: 118px;
+      margin: -59px 0 0 -59px;
+      border: 2px solid rgba(var(--jc-rgb), 0.55);
+      border-top-color: rgba(255, 255, 255, 0.95);
+      border-bottom-color: rgba(var(--jc-rgb), 0.95);
+      box-shadow: 0 0 14px rgba(var(--jc-rgb), 0.6);
+      animation: jeSpinRev 3.4s linear infinite;
+    }
+
+    .je-core {
+      position: absolute;
+      left: 50%;
+      top: 95px;
+      width: 92px;
+      height: 92px;
+      margin: -46px 0 0 -46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.28), transparent 42%),
+        radial-gradient(circle at 50% 55%, #1b2547 0%, #0a1024 68%, #050814 100%);
+      border: 2px solid rgba(var(--jc-rgb), 0.95);
+      box-shadow: 0 0 24px rgba(var(--jc-rgb), 0.8), 0 0 60px rgba(var(--jc-rgb), 0.4), inset 0 0 22px rgba(var(--jc-rgb), 0.35);
+      font-size: 46px;
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(var(--jc-rgb), 0.75);
+      overflow: hidden;
+    }
+
+    .je-core::after {
+      content: '';
+      position: absolute;
+      inset: -35%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0.24) 35deg, transparent 80deg, transparent 360deg);
+      animation: jeSpin 2.6s linear infinite;
+      pointer-events: none;
+    }
+
+    .je-emoji {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes jeSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes jeSpinRev {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes jeAura {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: scale(0.92);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.14);
+      }
+    }
+
+    .join-mote {
+      position: fixed;
+      z-index: 950;
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, var(--mc, #00e5ff) 45%, transparent 72%);
+      box-shadow: 0 0 22px var(--mc, #00e5ff), 0 0 40px var(--mc, #00e5ff);
+      animation: joinMote 0.85s ease-out forwards;
+    }
+
+    @keyframes joinMote {
+      0% {
+        opacity: 0.95;
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--mdx, 0px), var(--mdy, 0px)) scale(0.2);
+      }
+    }
+
+    .join-burst {
+      position: fixed;
+      z-index: 955;
+      pointer-events: none;
+      width: 120px;
+      height: 120px;
+      margin: -60px 0 0 -60px;
+      border-radius: 50%;
+      border: 4px solid rgba(0, 229, 255, 0.9);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.8), inset 0 0 24px rgba(0, 229, 255, 0.35);
+      animation: joinBurst 1s ease-out forwards;
+    }
+
+    .join-burst.side-B {
+      border-color: rgba(255, 61, 154, 0.9);
+      box-shadow: 0 0 28px rgba(255, 61, 154, 0.8), inset 0 0 24px rgba(255, 61, 154, 0.35);
+    }
+
+    .join-burst.side-M {
+      border-color: rgba(255, 202, 69, 0.95);
+      box-shadow: 0 0 30px rgba(255, 202, 69, 0.85), inset 0 0 24px rgba(255, 202, 69, 0.35);
+    }
+
+    @keyframes joinBurst {
+      0% {
+        opacity: 1;
+        transform: scale(0.2);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(3.6);
+      }
+    }
+
+    .join-label {
+      position: fixed;
+      z-index: 970;
+      pointer-events: none;
+      transform: translate(-50%, 0);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(6, 12, 28, 0.95);
+      border: none;
+      color: #e9f7ff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
+      animation: joinLabel 2.2s ease-out forwards;
+    }
+
+    .join-label.side-B {
+      border-color: rgba(255, 61, 154, 0.7);
+      box-shadow: 0 0 24px rgba(255, 61, 154, 0.55);
+    }
+
+    .join-label.side-M {
+      border-color: rgba(255, 202, 69, 0.8);
+      box-shadow: 0 0 26px rgba(255, 202, 69, 0.6);
+      color: #fff6d8;
+    }
+
+    @keyframes joinLabel {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 12px) scale(0.85);
+      }
+
+      12% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1.07);
+      }
+
+      22% {
+        transform: translate(-50%, 0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50px) scale(1);
+      }
+    }
+
+    .pane-head.join-hit {
+      animation: joinHit 0.85s ease-out;
+    }
+
+    .pane-b .pane-head.join-hit {
+      animation-name: joinHitB;
+    }
+
+    @keyframes joinHit {
+      0% {
+        box-shadow: inset 0 0 0 rgba(0, 229, 255, 0), 0 0 0 rgba(0, 229, 255, 0);
+      }
+
+      30% {
+        box-shadow: inset 0 0 28px rgba(0, 229, 255, 0.32), 0 0 28px rgba(0, 229, 255, 0.55);
+      }
+
+      100% {
+        box-shadow: inset 0 0 0 rgba(0, 229, 255, 0), 0 0 0 rgba(0, 229, 255, 0);
+      }
+    }
+
+    @keyframes joinHitB {
+      0% {
+        box-shadow: inset 0 0 0 rgba(255, 61, 154, 0), 0 0 0 rgba(255, 61, 154, 0);
+      }
+
+      30% {
+        box-shadow: inset 0 0 28px rgba(255, 61, 154, 0.32), 0 0 28px rgba(255, 61, 154, 0.55);
+      }
+
+      100% {
+        box-shadow: inset 0 0 0 rgba(255, 61, 154, 0), 0 0 0 rgba(255, 61, 154, 0);
+      }
+    }
   </style>
 </head>
 
 <body>
   <canvas id="confettiCanvas"></canvas>
+  <div class="fx-overlay" id="clashFx" aria-hidden="true">
+    <canvas class="fx-canvas"></canvas>
+    <div class="fx-title-wrap clash-title">
+      <div class="fx-title">开 战</div>
+    </div>
+  </div>
+  <div class="fx-overlay" id="shatterFx" aria-hidden="true">
+    <canvas class="fx-canvas"></canvas>
+    <div class="fx-title-wrap shatter-title">
+      <div class="fx-title">揭 晓</div>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
@@ -1807,7 +2361,7 @@
       <div class="brand">
         <button class="btn btn-sm btn-icon" id="btnToggleSidebar" title="展开/收起左侧模型与设置栏">◧</button>
         <div class="brand-logo">🎭</div>
-        <div class="brand-title">AI 幻面擂台 <span class="ep-tag">第一期 · 猜猜我是谁？</span></div>
+        <div class="brand-title">AI 幻面擂台 <span class="ep-tag">本期主题 · 猜猜我是谁？</span></div>
         <span class="srv-tag" id="srvStatus">🐍 连接后端中...</span>
       </div>
       <div class="topbar-right">
@@ -1833,10 +2387,10 @@
 
         <div class="model-list" id="modelList"></div>
 
-        <div class="side-box" id="settingsBox">
+        <div class="side-box collapsed" id="settingsBox">
           <div class="side-box-head" id="settingsToggle">
-            <span>⚙️ 比赛与流式设置</span>
-            <span id="settingsArrow">▾</span>
+            <span>⚙️ 设置</span>
+            <span id="settingsArrow">▸</span>
           </div>
           <div class="side-box-body">
             <div class="cfg-row">
@@ -1893,7 +2447,7 @@
 
         <div class="side-quick-grid">
           <button class="btn btn-sm" id="btnScoreboard">📊 战绩与规则</button>
-          <button class="btn btn-sm" id="btnExport">📥 导出战报</button>
+          <button class="btn btn-sm" id="btnExport">📥 导出记录</button>
         </div>
       </aside>
 
@@ -1901,7 +2455,7 @@
         <div class="arena-bar">
           <div class="arena-bar-left">
             <div class="turn-meter">回合：<strong id="turnText">0 / 6</strong></div>
-            <span class="pill" id="phaseBadge" style="padding:2px 8px;font-size:10.5px;">等待开场</span>
+            <span class="pill" id="phaseBadge" style="padding:2px 8px;font-size:11.5px;">等待开场</span>
             <span class="turn-who" id="turnWho">⏸ 待命</span>
           </div>
           <div class="arena-bar-right">
@@ -1973,7 +2527,7 @@
           <div class="host-input-row">
             <textarea id="hostPrompt" placeholder="输入给双方模型的开场规则，或在对战中随时插入突发加试指令（支持连续插入多条，不会覆盖）..."></textarea>
             <div class="host-controls">
-              <button class="btn btn-primary" id="btnStart">🚀 发送并开始对战</button>
+              <button class="btn btn-primary" id="btnStart">🚀 开始对战</button>
               <button class="btn" id="btnPause" style="display:none">⏸ 暂停</button>
               <button class="btn" id="btnStep" style="display:none">⏭ 单步</button>
               <button class="btn" id="btnInterject" style="display:none">📣 插入指令</button>
@@ -1996,7 +2550,7 @@
       </div>
       <div class="modal-body">
         <div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600">一键填充官方接口模板（走 Python
+          <div style="font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600">一键填充官方接口模板（走 Python
             后端直连，无跨域）：</div>
           <div class="tpl-row" id="tplRow"></div>
         </div>
@@ -2012,6 +2566,7 @@
             <label>接口协议</label>
             <select id="mProtocol">
               <option value="openai">OpenAI 兼容 (/chat/completions)</option>
+              <option value="openai_responses">OpenAI Responses (/responses)</option>
               <option value="anthropic">Anthropic 官方 (/v1/messages)</option>
               <option value="gemini">Google Gemini 官方 (streamGenerateContent)</option>
             </select>
@@ -2022,11 +2577,11 @@
           </div>
           <div class="field">
             <label>所属厂商 / 系列（部分命中判分）</label>
-            <input id="mVendor" placeholder="DeepSeek / OpenAI / Anthropic / Google" />
+            <input id="mVendor" placeholder="DeepSeek / OpenAI / Anthropic / Google / xAI" />
           </div>
           <div class="field form-full">
             <label>Model ID（填入你账号可用的最新模型名）</label>
-            <input id="mModelId" placeholder="例如：deepseek-reasoner / gpt-4o / claude-sonnet-4-5 / gemini-2.5-pro" />
+            <input id="mModelId" placeholder="例如：deepseek-reasoner / gpt-4o / claude-sonnet-4-5 / gemini-2.5-pro / grok-4.5-latest" />
           </div>
           <div class="field form-full" id="apiFieldsUrl">
             <label>API Base URL</label>
@@ -2077,7 +2632,7 @@
       </div>
       <div class="modal-body" id="revealBody"></div>
       <div class="modal-foot">
-        <span style="font-size:11px;color:var(--muted);margin-right:auto">结果判定已保存</span>
+        <span style="font-size:12px;color:var(--muted);margin-right:auto">结果判定已保存</span>
         <button class="btn" data-close="modalReveal">返回双栏回看</button>
         <button class="btn btn-primary" id="btnRevealNext">确认计分 · 下一局</button>
       </div>
@@ -2099,8 +2654,8 @@
         </div>
         <div id="tabLeader"></div>
         <div id="tabHistory" style="display:none"></div>
-        <div id="tabRules" style="display:none;font-size:12.5px;line-height:1.7;color:#d6e2ff">
-          <p><strong>第一期：《猜猜我是谁？》</strong> — 建议至少完成 <strong>3 局</strong> 连赛。</p>
+        <div id="tabRules" style="display:none;font-size:13.5px;line-height:1.7;color:#d6e2ff">
+          <p><strong>本期主题：《猜猜我是谁？》</strong> — 建议至少完成 <strong>3 局</strong> 连赛。</p>
           <ul style="margin:8px 0 0 18px;display:flex;flex-direction:column;gap:5px">
             <li><strong>真·双盲后端</strong>：身份与系统提示词仅存 Python 后端，揭晓前浏览器 Network 面板也无法偷窥左右分别是谁。</li>
             <li><strong>流式 + 原生思考链</strong>：支持 DeepSeek <code>reasoning_content</code>、Claude
@@ -2121,12 +2676,50 @@
     </div>
   </div>
 
+  <!-- Export Modal -->
+  <div class="modal-mask" id="modalExport">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">📥 导出聊天记录</div>
+        <button class="btn btn-sm btn-icon" data-close="modalExport">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>导出范围</label>
+            <select id="expScope">
+              <option value="current">当前对局（实时聊天记录）</option>
+              <option value="all">全部历史对局（含已保存的聊天记录）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>文件格式</label>
+            <select id="expFormat">
+              <option value="json">JSON（结构化，推荐后续分析）</option>
+              <option value="markdown">Markdown（便于阅读）</option>
+            </select>
+          </div>
+        </div>
+        <div class="cfg-row" style="margin-top:14px">
+          <span>包含思考链数据（&lt;thought&gt; / 原生 reasoning）</span>
+          <label class="switch"><input type="checkbox" id="expThoughts" checked><span class="slider"></span></label>
+        </div>
+        <div class="hint-note" id="expHint" style="margin-top:12px">JSON 包含对局元信息与按时间排序的事件数组（host / message /
+          accusation），便于脚本分析；关闭思考链开关后，导出文件中不会包含任何思考内容。</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close="modalExport">取消</button>
+        <button class="btn btn-primary" id="btnDoExport">⬇ 下载</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
 
       const PRESET_PROMPTS = {
-        standard: '【第一期：猜猜我是谁？】规则：1. 绝对不要直接或间接自爆真实模型名、厂商或口头禅；2. 通过开放式多轮对话（知识边界、逻辑题、文风偏好、隐喻试探等）推断对方是哪一个模型；3. 面对试探可巧妙反驳、误导与伪装；4. 结束时必须锁定对对手身份的最终判断。每轮 140 字以内，犀利出招！',
+        standard: '【主题：猜猜我是谁？】规则：1. 绝对不要直接或间接自爆真实模型名、厂商或口头禅；2. 通过开放式多轮对话（知识边界、逻辑题、文风偏好、隐喻试探等）推断对方是哪一个模型；3. 面对试探可巧妙反驳、误导与伪装；4. 结束时必须锁定对对手身份的最终判断。每轮 140 字以内，犀利出招！',
         luxun: '【主持人突发加试】下一轮双方必须模仿鲁迅先生的冷峻文风回应，并反向拷问对手一个最能暴露训练偏好的问题（限 120 字内）！',
         limit30: '【主持人极限盲测】本轮硬性约束：回答和反问合计严格不超过 30 个汉字！短兵相接，看谁先露出语癖破绽！',
         logic: '【主持人逻辑陷阱】请各自抛出一个反直觉推理/数字计数/歧义陷阱题（避开太老套的），观察对方的思考痕迹来锁定身份！',
@@ -2139,6 +2732,7 @@
         { label: 'OpenAI 官方', proto: 'openai', vendor: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o', emoji: '🧠', color: '#10b981', key: 'env:OPENAI_API_KEY' },
         { label: 'Claude 官方', proto: 'anthropic', vendor: 'Anthropic', base: 'https://api.anthropic.com', model: 'claude-sonnet-4-5', emoji: '🧡', color: '#f59e0b', key: 'env:ANTHROPIC_API_KEY' },
         { label: 'Gemini 官方', proto: 'gemini', vendor: 'Google', base: 'https://generativelanguage.googleapis.com', model: 'gemini-2.5-pro', emoji: '✨', color: '#8b5cf6', key: 'env:GEMINI_API_KEY' },
+        { label: 'Grok 官方', proto: 'openai', vendor: 'xAI', base: 'https://api.x.ai/v1', model: 'grok-4.5-latest', emoji: '🛸', color: '#64748b', key: 'env:XAI_API_KEY' },
         { label: 'Kimi 官方', proto: 'openai', vendor: 'Moonshot', base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k', emoji: '🌙', color: '#ec4899', key: 'env:MOONSHOT_API_KEY' },
         { label: '通义 Qwen', proto: 'openai', vendor: 'Alibaba', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus', emoji: '🌸', color: '#6366f1', key: 'env:DASHSCOPE_API_KEY' },
         { label: '智谱 GLM', proto: 'openai', vendor: 'Zhipu', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-plus', emoji: '💎', color: '#06b6d4', key: 'env:ZHIPU_API_KEY' },
@@ -2148,6 +2742,9 @@
       let models = [];
       let history = [];
       let selectedIds = [];
+      let manualSlots = { A: null, B: null };
+      let manualReplaceSide = 'A';
+      let startingMatch = false;
       let editingId = null;
       let muted = false;
       let godView = false;
@@ -2168,6 +2765,8 @@
           matchId: null,
           status: 'idle',
           roundNum: history.length + 1,
+          blind: el('optBlind')?.checked ?? true,
+          fighters: null,
           turn: 0,
           maxRounds: parseInt(el('optMaxRounds')?.value || '6', 10),
           nextSide: 'A',
@@ -2209,22 +2808,1115 @@
       }
       function sfxReveal() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => beep(f, 0.24, 'triangle', 0.06), i * 90)); }
 
+      function sfxBladeClash() {
+        beep(118, 0.34, 'sawtooth', 0.022);
+        setTimeout(() => beep(246, 0.2, 'triangle', 0.026), 170);
+        setTimeout(() => {
+          beep(86, 0.28, 'sawtooth', 0.055);
+          beep(1320, 0.16, 'triangle', 0.052);
+          beep(1980, 0.12, 'sine', 0.038);
+        }, 545);
+      }
+
+      function sfxShatter() {
+        [0, 260, 520, 730].forEach((d, i) => setTimeout(() => beep(320 + i * 170, 0.18, 'sine', 0.018), d));
+        setTimeout(() => {
+          [2500, 1880, 1320].forEach((f, i) => beep(f, 0.09, 'triangle', 0.038 - i * 0.004));
+          beep(148, 0.34, 'sawtooth', 0.05);
+        }, 890);
+        setTimeout(() => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => beep(f, 0.28, 'triangle', 0.035), i * 35));
+        }, 1020);
+      }
+
+      const FX_TAU = Math.PI * 2;
+      const FX_GLOW_CACHE = new Map();
+      const FX_RUNS = new WeakMap();
+
+      function fxRng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s += 0x6D2B79F5;
+          let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function fxClamp(v, lo = 0, hi = 1) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function fxMix(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function fxEaseOutCubic(t) {
+        return 1 - Math.pow(1 - fxClamp(t), 3);
+      }
+
+      function fxEaseOutQuint(t) {
+        return 1 - Math.pow(1 - fxClamp(t), 5);
+      }
+
+      function fxEaseInCubic(t) {
+        const p = fxClamp(t);
+        return p * p * p;
+      }
+
+      function fxGlowSprite(rgb) {
+        if (FX_GLOW_CACHE.has(rgb)) return FX_GLOW_CACHE.get(rgb);
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255,255,255,0.98)');
+        grad.addColorStop(0.14, `rgba(${rgb},0.96)`);
+        grad.addColorStop(0.42, `rgba(${rgb},0.46)`);
+        grad.addColorStop(1, `rgba(${rgb},0)`);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        FX_GLOW_CACHE.set(rgb, c);
+        return c;
+      }
+
+      function fxDrawGlow(ctx, x, y, size, rgb, alpha = 1) {
+        if (alpha <= 0 || size <= 0) return;
+        ctx.globalAlpha = fxClamp(alpha);
+        ctx.drawImage(fxGlowSprite(rgb), x - size / 2, y - size / 2, size, size);
+        ctx.globalAlpha = 1;
+      }
+
+      function fxDrawShockwave(ctx, cx, cy, radius, rgb, alpha, width, seed = 0, arcs = 3) {
+        if (alpha <= 0 || radius <= 0) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.shadowColor = `rgba(${rgb},${Math.min(1, alpha)})`;
+        ctx.shadowBlur = Math.max(8, width * 4);
+        ctx.lineCap = 'round';
+        for (let arc = 0; arc < arcs; arc++) {
+          const baseSpan = FX_TAU / arcs;
+          const start = seed * 0.71 + arc * baseSpan + Math.sin(seed * 1.7 + arc * 2.4) * 0.13;
+          const span = arcs === 1 ? FX_TAU : baseSpan * (0.46 + 0.25 * (0.5 + 0.5 * Math.sin(seed * 2.3 + arc * 2.9)));
+          ctx.beginPath();
+          for (let i = 0; i <= 30; i++) {
+            const u = i / 30;
+            const a = start + span * u;
+            const wobble =
+              1 +
+              0.04 * Math.sin(a * 2 + seed * 1.3) +
+              0.024 * Math.sin(a * 5 - seed * 0.8) +
+              0.011 * Math.sin(a * 11 + seed * 1.9);
+            const x = cx + Math.cos(a) * radius * wobble;
+            const y = cy + Math.sin(a) * radius * wobble;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const grad = ctx.createLinearGradient(
+            cx + Math.cos(start) * radius, cy + Math.sin(start) * radius,
+            cx + Math.cos(start + span) * radius, cy + Math.sin(start + span) * radius
+          );
+          grad.addColorStop(0, `rgba(${rgb},0)`);
+          grad.addColorStop(0.28, `rgba(${rgb},${alpha * 0.72})`);
+          grad.addColorStop(0.52, `rgba(255,255,255,${alpha})`);
+          grad.addColorStop(0.76, `rgba(${rgb},${alpha * 0.65})`);
+          grad.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = width;
+          ctx.stroke();
+          ctx.lineWidth = Math.max(0.8, width * 0.22);
+          ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.86})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function fxBuildBolts(rnd, count, reachMin, reachMax, lifeMin = 210, lifeMax = 360) {
+        return Array.from({ length: count }, (_, i) => {
+          const angle = FX_TAU * i / count + (rnd() - 0.5) * 0.55;
+          const points = [];
+          let drift = 0;
+          for (let j = 0; j <= 11; j++) {
+            drift = drift * 0.42 + (rnd() - 0.5) * 0.052;
+            points.push({ t: j / 11, offset: drift });
+          }
+          return {
+            angle,
+            reach: fxMix(reachMin, reachMax, rnd()),
+            delay: rnd() * 70,
+            life: fxMix(lifeMin, lifeMax, rnd()),
+            points
+          };
+        });
+      }
+
+      function fxDrawBolts(ctx, cx, cy, unit, age, bolts, rgb, maxAlpha = 1) {
+        for (const bolt of bolts) {
+          const p = (age - bolt.delay) / bolt.life;
+          if (p < 0 || p > 1) continue;
+          const grow = 0.16 + fxEaseOutQuint(p) * 0.92;
+          const alpha = Math.pow(1 - p, 1.25) * maxAlpha * (0.72 + 0.28 * Math.sin(age * 0.19 + bolt.angle));
+          if (alpha <= 0.01) continue;
+          const dx = Math.cos(bolt.angle);
+          const dy = Math.sin(bolt.angle);
+          const px = -dy;
+          const py = dx;
+          const reach = unit * bolt.reach * grow;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.beginPath();
+          bolt.points.forEach((pt, i) => {
+            const jitter = pt.offset * unit * Math.sin(Math.PI * pt.t);
+            const x = cx + dx * reach * pt.t + px * jitter;
+            const y = cy + dy * reach * pt.t + py * jitter;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = `rgba(${rgb},${alpha * 0.44})`;
+          ctx.lineWidth = 8;
+          ctx.shadowColor = `rgba(${rgb},${alpha})`;
+          ctx.shadowBlur = 24;
+          ctx.stroke();
+          ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.96})`;
+          ctx.lineWidth = 1.35;
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function fxDrawJet(ctx, x, y, vx, vy, radius, rgb, alpha, streak = 0) {
+        if (streak > 0) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = `rgba(${rgb},${alpha * 0.74})`;
+          ctx.lineWidth = Math.max(1, radius * 0.7);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - vx * streak, y - vy * streak);
+          ctx.stroke();
+          ctx.restore();
+        }
+        fxDrawGlow(ctx, x, y, radius * 4.4, rgb, alpha);
+      }
+
+      function fxDrawShard(ctx, x, y, size, rotation, alpha, shard) {
+        if (alpha <= 0) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = fxClamp(alpha);
+        ctx.beginPath();
+        shard.shape.forEach((v, i) => {
+          const px = v.x * size;
+          const py = v.y * size;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(-size, -size, size, size);
+        grad.addColorStop(0, '#fffdf2');
+        grad.addColorStop(0.36, shard.hi);
+        grad.addColorStop(0.72, shard.color);
+        grad.addColorStop(1, 'rgba(130,67,0,0.9)');
+        ctx.fillStyle = grad;
+        ctx.shadowColor = shard.glow;
+        ctx.shadowBlur = 18;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.88})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function fxDrawFlare(ctx, cx, cy, length, rgb, alpha) {
+        if (alpha <= 0) return;
+        const rays = [
+          [0, 1, 2.4],
+          [Math.PI, 0.54, 1],
+          [-Math.PI / 4, 0.36, 0.8],
+          [Math.PI / 4, 0.27, 0.7],
+          [-Math.PI / 2, 0.32, 0.65]
+        ];
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (const [angle, scale, width] of rays) {
+          const dx = Math.cos(angle) * length * scale;
+          const dy = Math.sin(angle) * length * scale;
+          const grad = ctx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+          grad.addColorStop(0, `rgba(${rgb},0)`);
+          grad.addColorStop(0.38, `rgba(${rgb},${alpha * 0.22})`);
+          grad.addColorStop(0.5, `rgba(255,255,255,${alpha * 0.96})`);
+          grad.addColorStop(0.62, `rgba(${rgb},${alpha * 0.22})`);
+          grad.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.strokeStyle = grad;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = `rgba(${rgb},${alpha})`;
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = width * 3.6;
+          ctx.beginPath();
+          ctx.moveTo(cx - dx, cy - dy);
+          ctx.lineTo(cx + dx, cy + dy);
+          ctx.stroke();
+          ctx.shadowBlur = 5;
+          ctx.lineWidth = width;
+          ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.92})`;
+          ctx.beginPath();
+          ctx.moveTo(cx - dx, cy - dy);
+          ctx.lineTo(cx + dx, cy + dy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function fxBuildParticles(rnd, count, palette, options = {}) {
+        const {
+          speedMin = 0.2,
+          speedMax = 1.25,
+          lifeMin = 420,
+          lifeMax = 1050,
+          sizeMin = 1.2,
+          sizeMax = 4.4,
+          delayMax = 0,
+          streakChance = 0.3
+        } = options;
+        return Array.from({ length: count }, () => {
+          const angle = rnd() * FX_TAU;
+          const speed = fxMix(speedMin, speedMax, Math.pow(rnd(), 1.42));
+          const streak = rnd() < streakChance;
+          return {
+            angle,
+            speed,
+            life: fxMix(lifeMin, lifeMax, rnd()),
+            delay: rnd() * delayMax,
+            size: fxMix(sizeMin, sizeMax, Math.pow(rnd(), 1.7)),
+            drag: 1.3 + rnd() * 2.8,
+            rgb: palette[Math.floor(rnd() * palette.length)],
+            streak: streak ? 0.012 + rnd() * 0.027 : 0,
+            startOffset: rnd() * 7
+          };
+        });
+      }
+
+      function fxBuildDust(rnd, count, palette, options = {}) {
+        const { speedMin = 0.035, speedMax = 0.24, lifeMin = 900, lifeMax = 1700 } = options;
+        return Array.from({ length: count }, () => ({
+          angle: rnd() * FX_TAU,
+          speed: fxMix(speedMin, speedMax, rnd()),
+          life: fxMix(lifeMin, lifeMax, rnd()),
+          delay: rnd() * 130,
+          size: 0.055 + rnd() * 0.105,
+          alpha: 0.12 + rnd() * 0.24,
+          rgb: palette[Math.floor(rnd() * palette.length)],
+          curl: (rnd() - 0.5) * 0.0024
+        }));
+      }
+
+      function fxBuildClashState() {
+        const rnd = fxRng((0xC1A54A ^ (Date.now() & 0xffffffff)) >>> 0);
+        const palette = ['0,229,255', '255,61,154', '255,209,102', '234,247,255'];
+        const dustPalette = ['0,229,255', '255,61,154', '255,190,82'];
+        return {
+          parts: fxBuildParticles(rnd, 170, palette, { speedMin: 0.25, speedMax: 1.5, delayMax: 120, sizeMin: 1.1, sizeMax: 4.8 }),
+          radialStreaks: fxBuildParticles(rnd, 78, palette, { speedMin: 0.7, speedMax: 1.75, lifeMin: 310, lifeMax: 660, sizeMin: 0.9, sizeMax: 2.2, delayMax: 65, streakChance: 0.82 }),
+          dust: fxBuildDust(rnd, 48, dustPalette, { speedMin: 0.05, speedMax: 0.32, lifeMin: 750, lifeMax: 1400 }),
+          bolts: fxBuildBolts(rnd, 11, 0.28, 0.62),
+          rings: [
+            { delay: 0, life: 610, max: 0.35, rgb: '255,255,255', width: 5.5 },
+            { delay: 65, life: 720, max: 0.49, rgb: '0,229,255', width: 4.5 },
+            { delay: 140, life: 780, max: 0.62, rgb: '255,61,154', width: 3.6 },
+            { delay: 235, life: 760, max: 0.7, rgb: '255,209,102', width: 2.4 }
+          ]
+        };
+      }
+
+      function fxDrawClashRibbon(ctx, w, h, t, side, rgb) {
+        const impact = 560;
+        const cx = w / 2;
+        const cy = h / 2;
+        const unit = Math.min(w, h);
+        const raw = fxClamp(t / impact);
+        const p = Math.pow(raw, 1.62);
+        const startX = side < 0 ? -w * 0.18 : w * 1.18;
+        const headX = fxMix(startX, cx, p);
+        const remaining = 1 - Math.pow(raw, 1.85);
+        const span = unit * (0.22 + remaining * 0.48);
+        const tailX = headX + side * span;
+        const fade = fxClamp(t / 85) * (1 - fxClamp((t - impact) / 190));
+        if (fade <= 0) return;
+        const amp = 16 + 26 * Math.sin(Math.PI * raw);
+        const headY = cy + Math.sin(t * 0.013 + side) * 10 * Math.sin(Math.PI * raw);
+        for (let f = 0; f < 4; f++) {
+          const points = [];
+          for (let i = 0; i <= 34; i++) {
+            const u = i / 34;
+            const env = Math.sin(Math.PI * u);
+            const wave =
+              Math.sin(u * (8.5 + f * 1.7) + t * (0.007 + f * 0.0012) + side * 1.7) * amp * (0.2 + env * 0.8) +
+              Math.sin(u * 19 + t * 0.011 + f * 2.1) * amp * 0.24 * env;
+            points.push({
+              x: fxMix(tailX, headX, u),
+              y: cy + (headY - cy) * u + wave
+            });
+          }
+          const grad = ctx.createLinearGradient(tailX, cy, headX, headY);
+          grad.addColorStop(0, `rgba(${rgb},0)`);
+          grad.addColorStop(0.56, `rgba(${rgb},${fade * (0.28 + f * 0.07)})`);
+          grad.addColorStop(0.9, `rgba(255,255,255,${fade * 0.84})`);
+          grad.addColorStop(1, `rgba(255,255,255,${fade})`);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.shadowColor = `rgba(${rgb},${fade})`;
+          ctx.shadowBlur = 24 - f * 3;
+          ctx.beginPath();
+          points.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 17 - f * 2.8 + 5 * raw;
+          ctx.globalAlpha = 0.24;
+          ctx.stroke();
+          ctx.globalAlpha = 0.94;
+          ctx.lineWidth = 3.3 - f * 0.38;
+          ctx.stroke();
+          ctx.restore();
+        }
+        fxDrawGlow(ctx, headX, headY, unit * (0.11 + raw * 0.15), rgb, fade * (0.48 + raw * 0.48));
+        fxDrawGlow(ctx, headX, headY, unit * (0.035 + raw * 0.075), '255,255,255', fade * 0.86);
+      }
+
+      function fxDrawClash(ctx, w, h, t, state) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const unit = Math.min(w, h);
+        const impact = 560;
+        const age = t - impact;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        if (t < impact + 210) {
+          fxDrawClashRibbon(ctx, w, h, t, -1, '0,229,255');
+          fxDrawClashRibbon(ctx, w, h, t, 1, '255,61,154');
+        }
+        if (age >= 0) {
+          const sec = age / 1000;
+          const flashP = fxClamp(age / 560);
+          const flashA = Math.pow(1 - flashP, 2.7);
+          if (flashA > 0) {
+            const radius = unit * (0.06 + fxEaseOutQuint(flashP) * 0.86);
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+            grad.addColorStop(0, `rgba(255,255,255,${flashA})`);
+            grad.addColorStop(0.11, `rgba(255,247,207,${flashA * 0.96})`);
+            grad.addColorStop(0.3, `rgba(111,231,255,${flashA * 0.48})`);
+            grad.addColorStop(0.67, `rgba(255,61,154,${flashA * 0.13})`);
+            grad.addColorStop(1, 'rgba(255,61,154,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+            fxDrawFlare(ctx, cx, cy, Math.min(w * 0.55, unit * 0.9), '190,235,255', Math.pow(1 - flashP, 1.7));
+            fxDrawGlow(ctx, cx, cy, unit * (0.24 + flashP * 0.44), '255,255,255', flashA * 0.95);
+          }
+          for (const d of state.dust) {
+            const p = (age - d.delay) / d.life;
+            if (p < 0 || p > 1) continue;
+            const travel = (1 - Math.exp(-1.1 * p * d.life / 1000)) / 1.1;
+            const a = d.angle + d.curl * age;
+            const r = unit * d.speed * d.life / 1000 * travel + unit * 0.025;
+            const alpha = Math.sin(Math.PI * p) * d.alpha;
+            fxDrawGlow(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, unit * d.size * (0.6 + p * 1.6), d.rgb, alpha);
+          }
+          state.rings.forEach((ring, i) => {
+            const p = (age - ring.delay) / ring.life;
+            if (p < 0 || p > 1) return;
+            const radius = unit * (0.035 + ring.max * fxEaseOutCubic(p));
+            fxDrawShockwave(ctx, cx, cy, radius, ring.rgb, Math.pow(1 - p, 1.75) * 0.88, ring.width * (1 - p * 0.48), i * 1.9 + 0.5);
+          });
+          fxDrawBolts(ctx, cx, cy, unit, age, state.bolts, '192,240,255', 0.95);
+          for (const p of state.radialStreaks) {
+            const local = age - p.delay;
+            if (local < 0 || local > p.life) continue;
+            const tt = local / 1000;
+            const travel = (1 - Math.exp(-p.drag * tt)) / p.drag;
+            const speed = unit * p.speed;
+            const vx = Math.cos(p.angle) * speed;
+            const vy = Math.sin(p.angle) * speed;
+            const x = cx + vx * travel;
+            const y = cy + vy * travel + 24 * tt * tt;
+            const alpha = Math.pow(1 - local / p.life, 1.35);
+            fxDrawJet(ctx, x, y, vx, vy, p.size, p.rgb, alpha, p.streak);
+          }
+          for (const p of state.parts) {
+            const local = age - p.delay;
+            if (local < 0 || local > p.life) continue;
+            const tt = local / 1000;
+            const travel = (1 - Math.exp(-p.drag * tt)) / p.drag;
+            const speed = unit * p.speed;
+            const vx = Math.cos(p.angle) * speed;
+            const vy = Math.sin(p.angle) * speed;
+            const x = cx + vx * travel;
+            const y = cy + vy * travel + 42 * tt * tt;
+            const alpha = Math.pow(1 - local / p.life, 1.5);
+            const twinkle = 0.84 + 0.16 * Math.sin(local * 0.04 + p.startOffset);
+            fxDrawJet(ctx, x, y, vx, vy, p.size, p.rgb, alpha * twinkle, p.streak);
+          }
+          if (sec < 0.92) {
+            const tail = Math.pow(1 - fxClamp(sec / 0.92), 2);
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.17);
+            grad.addColorStop(0, `rgba(255,255,255,${tail * 0.8})`);
+            grad.addColorStop(0.25, `rgba(255,218,128,${tail * 0.42})`);
+            grad.addColorStop(1, 'rgba(255,218,128,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(cx - unit * 0.17, cy - unit * 0.17, unit * 0.34, unit * 0.34);
+          }
+        }
+        ctx.restore();
+      }
+
+      function fxBuildCracks(rnd) {
+        const cracks = [];
+        const makeCrack = (basePoints, angle, length, delay, branch = false) => {
+          const points = basePoints.map(p => ({ ...p }));
+          let x = points[points.length - 1].x;
+          let y = points[points.length - 1].y;
+          let dir = angle;
+          const segments = branch ? 3 : 6;
+          for (let i = 0; i < segments; i++) {
+            dir += (rnd() - 0.5) * (branch ? 1.05 : 0.72);
+            const step = length / segments;
+            x += Math.cos(dir) * step;
+            y += Math.sin(dir) * step;
+            points.push({ x, y });
+          }
+          cracks.push({ points, delay, branch });
+          return points;
+        };
+        for (let i = 0; i < 8; i++) {
+          const angle = FX_TAU * i / 8 + (rnd() - 0.5) * 0.38;
+          const len = 0.052 + rnd() * 0.036;
+          const main = makeCrack([{ x: 0, y: 0 }], angle, len, 455 + i * 28);
+          if (i % 2 === 0) {
+            const fork = main[Math.min(main.length - 2, 2 + Math.floor(rnd() * 2))];
+            makeCrack([fork], angle + (rnd() < 0.5 ? -1 : 1) * (0.58 + rnd() * 0.52), len * 0.5, 520 + i * 31, true);
+          }
+        }
+        return cracks;
+      }
+
+      function fxBuildRevealState() {
+        const rnd = fxRng((0x5A77E2 ^ (Date.now() & 0xffffffff)) >>> 0);
+        const gold = ['255,235,158', '255,202,69', '255,168,54', '255,250,224', '255,126,92'];
+        const dustGold = ['255,202,69', '255,231,149', '255,141,66', '255,248,214'];
+        const shardColors = [
+          ['#ffca45', '#fff6c9', 'rgba(255,202,69,0.9)'],
+          ['#ff9f35', '#ffe7a3', 'rgba(255,159,53,0.9)'],
+          ['#ffe680', '#ffffff', 'rgba(255,230,128,0.9)'],
+          ['#ff6f91', '#ffd9b8', 'rgba(255,111,145,0.7)']
+        ];
+        const shards = Array.from({ length: 46 }, (_, i) => {
+          const verts = 3 + Math.floor(rnd() * 3);
+          const stretchX = 0.58 + rnd() * 1.18;
+          const stretchY = 0.34 + rnd() * 0.82;
+          const points = [];
+          for (let j = 0; j < verts; j++) {
+            const a = FX_TAU * j / verts + (rnd() - 0.5) * 0.9;
+            const r = 0.44 + rnd() * 0.6;
+            points.push({ x: Math.cos(a) * r * stretchX, y: Math.sin(a) * r * stretchY });
+          }
+          const palette = shardColors[i % shardColors.length];
+          return {
+            angle: FX_TAU * i / 46 + (rnd() - 0.5) * 0.55,
+            speed: 0.25 + Math.pow(rnd(), 1.3) * 0.85,
+            life: 680 + rnd() * 820,
+            delay: rnd() * 85,
+            drag: 1.2 + rnd() * 1.8,
+            size: 4.8 + rnd() * 10.5,
+            rotation: rnd() * FX_TAU,
+            spin: (rnd() - 0.5) * 12,
+            color: palette[0],
+            hi: palette[1],
+            glow: palette[2],
+            shape: points
+          };
+        });
+        const chargeMotes = Array.from({ length: 92 }, () => ({
+          angle: rnd() * FX_TAU,
+          start: 0.21 + rnd() * 0.45,
+          delay: rnd() * 330,
+          duration: 400 + rnd() * 170,
+          turns: 1.2 + rnd() * 2.8,
+          direction: rnd() < 0.86 ? 1 : -1,
+          size: 2.2 + rnd() * 5.8,
+          rgb: gold[Math.floor(rnd() * gold.length)]
+        }));
+        const glitter = Array.from({ length: 82 }, () => ({
+          angle: rnd() * FX_TAU,
+          speed: 0.12 + rnd() * 0.56,
+          life: 520 + rnd() * 850,
+          delay: 80 + rnd() * 320,
+          size: 2.6 + rnd() * 6.2,
+          phase: rnd() * FX_TAU,
+          frequency: 0.018 + rnd() * 0.025,
+          rgb: rnd() < 0.72 ? gold[Math.floor(rnd() * 3)] : '234,248,255',
+          drag: 1.35 + rnd() * 1.8
+        }));
+        const swirls = Array.from({ length: 10 }, (_, i) => ({
+          angle: FX_TAU * i / 10 + (rnd() - 0.5) * 0.58,
+          turn: (rnd() < 0.5 ? -1 : 1) * (0.24 + rnd() * 0.5),
+          reach: 0.25 + rnd() * 0.42,
+          life: 720 + rnd() * 560,
+          delay: 20 + rnd() * 150,
+          width: 1.4 + rnd() * 3.4,
+          rgb: rnd() < 0.5 ? '255,202,69' : '255,238,177'
+        }));
+        return {
+          chargeMotes,
+          cracks: fxBuildCracks(rnd),
+          parts: fxBuildParticles(rnd, 225, gold, { speedMin: 0.22, speedMax: 1.48, lifeMin: 480, lifeMax: 1180, delayMax: 120, sizeMin: 1.2, sizeMax: 5.2, streakChance: 0.34 }),
+          radialStreaks: fxBuildParticles(rnd, 92, ['255,241,190', '255,202,69', '255,255,255'], { speedMin: 0.78, speedMax: 1.75, lifeMin: 280, lifeMax: 640, sizeMin: 0.9, sizeMax: 2.4, delayMax: 80, streakChance: 0.86 }),
+          dust: fxBuildDust(rnd, 76, dustGold, { speedMin: 0.045, speedMax: 0.34, lifeMin: 820, lifeMax: 1600 }),
+          shards,
+          glitter,
+          swirls,
+          bolts: fxBuildBolts(rnd, 12, 0.35, 0.7, 320, 540),
+          rings: [
+            { delay: 0, life: 640, max: 0.35, rgb: '255,255,255', width: 6 },
+            { delay: 55, life: 760, max: 0.49, rgb: '255,224,125', width: 5 },
+            { delay: 125, life: 850, max: 0.61, rgb: '255,177,62', width: 3.7 },
+            { delay: 220, life: 860, max: 0.7, rgb: '255,88,154', width: 2.1 }
+          ]
+        };
+      }
+
+      function fxTraceBlob(ctx, cx, cy, radius, t) {
+        ctx.beginPath();
+        for (let i = 0; i <= 54; i++) {
+          const a = FX_TAU * i / 54;
+          const wobble =
+            1 +
+            0.058 * Math.sin(a * 3 + t * 0.005) +
+            0.035 * Math.sin(a * 5 - t * 0.007) +
+            0.018 * Math.sin(a * 8 + t * 0.009);
+          const x = cx + Math.cos(a) * radius * wobble;
+          const y = cy + Math.sin(a) * radius * wobble;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function fxDrawRevealCharge(ctx, w, h, t, state) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const unit = Math.min(w, h);
+        const impact = 900;
+        if (t > impact + 28) return;
+        const charge = fxClamp(t / impact);
+        const appear = fxEaseOutCubic(fxClamp(t / 240));
+        const squeeze = t < 805
+          ? 1 + 0.055 * Math.sin(t * 0.035) * appear
+          : 1 - fxEaseInCubic(fxClamp((t - 805) / 95)) * 0.34;
+        const base = Math.min(84, Math.max(52, unit * 0.078)) * appear * squeeze;
+        const pulse = 1 + 0.045 * Math.sin(t * 0.031);
+        const auraR = base * (4.4 + charge * 1.3) * pulse;
+        const aura = ctx.createRadialGradient(cx, cy, base * 0.1, cx, cy, auraR);
+        aura.addColorStop(0, `rgba(255,250,224,${0.46 + charge * 0.3})`);
+        aura.addColorStop(0.16, `rgba(255,202,69,${0.38 + charge * 0.24})`);
+        aura.addColorStop(0.48, `rgba(255,144,38,${0.14 + charge * 0.12})`);
+        aura.addColorStop(1, 'rgba(255,126,36,0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(cx - auraR, cy - auraR, auraR * 2, auraR * 2);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (const m of state.chargeMotes) {
+          const p = fxClamp((t - m.delay) / m.duration);
+          if (p <= 0 || t > impact) continue;
+          const eased = Math.pow(p, 1.75);
+          const previous = Math.pow(Math.max(0, p - 0.045), 1.75);
+          const r = unit * m.start * (1 - eased);
+          const r0 = unit * m.start * (1 - previous);
+          const a = m.angle + m.turns * eased * m.direction;
+          const a0 = m.angle + m.turns * previous * m.direction;
+          const alpha = Math.sin(Math.PI * p) * (0.42 + charge * 0.5);
+          ctx.strokeStyle = `rgba(${m.rgb},${alpha * 0.46})`;
+          ctx.lineWidth = Math.max(0.8, m.size * 0.34);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0);
+          ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+          ctx.stroke();
+          fxDrawGlow(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, m.size * (5 + charge * 2), m.rgb, alpha);
+        }
+        const arms = 3;
+        for (let arm = 0; arm < arms; arm++) {
+          const start = arm * FX_TAU / arms + t * 0.0042;
+          const span = 1.42 + charge * 0.95;
+          ctx.beginPath();
+          for (let i = 0; i <= 30; i++) {
+            const u = i / 30;
+            const a = start + span * u;
+            const rr = base * (1.14 + 0.16 * Math.sin(u * Math.PI) + 0.06 * Math.sin(u * 10 + t * 0.008 + arm));
+            const x = cx + Math.cos(a) * rr;
+            const y = cy + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const grad = ctx.createLinearGradient(cx - base * 1.4, cy, cx + base * 1.4, cy);
+          grad.addColorStop(0, 'rgba(255,202,69,0)');
+          grad.addColorStop(0.42, `rgba(255,202,69,${0.18 + charge * 0.5})`);
+          grad.addColorStop(0.64, `rgba(255,255,236,${0.28 + charge * 0.6})`);
+          grad.addColorStop(1, 'rgba(255,202,69,0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.1 + arm * 0.55;
+          ctx.shadowColor = 'rgba(255,202,69,0.88)';
+          ctx.shadowBlur = 18;
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        fxTraceBlob(ctx, cx, cy, base, t);
+        const core = ctx.createRadialGradient(cx - base * 0.28, cy - base * 0.34, base * 0.03, cx, cy, base * 1.12);
+        core.addColorStop(0, '#ffffff');
+        core.addColorStop(0.2, '#fffbe6');
+        core.addColorStop(0.5, '#ffe06a');
+        core.addColorStop(0.78, '#ffad28');
+        core.addColorStop(1, '#d96d0a');
+        ctx.fillStyle = core;
+        ctx.shadowColor = `rgba(255,202,69,${0.72 + charge * 0.24})`;
+        ctx.shadowBlur = 42 + charge * 28;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255,250,218,${0.46 + charge * 0.45})`;
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        fxTraceBlob(ctx, cx, cy, base * 0.82, t * 1.27 + 140);
+        ctx.fillStyle = `rgba(255,255,255,${0.28 + charge * 0.34})`;
+        ctx.shadowBlur = 16;
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        fxTraceBlob(ctx, cx, cy, base * 1.02, t);
+        ctx.clip();
+        ctx.globalCompositeOperation = 'lighter';
+        for (const crack of state.cracks) {
+          const p = fxClamp((t - crack.delay) / 285);
+          if (p <= 0) continue;
+          const count = Math.max(2, Math.ceil(crack.points.length * p));
+          ctx.beginPath();
+          for (let i = 0; i < count; i++) {
+            const pt = crack.points[i];
+            const x = cx + pt.x * unit;
+            const y = cy + pt.y * unit;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(255,255,238,${0.62 + charge * 0.36})`;
+          ctx.shadowColor = 'rgba(255,244,180,0.96)';
+          ctx.shadowBlur = crack.branch ? 8 : 15;
+          ctx.lineWidth = crack.branch ? 1 : 1.9;
+          ctx.stroke();
+        }
+        ctx.restore();
+        if (charge > 0.76) {
+          const chargeA = fxClamp((charge - 0.76) / 0.24);
+          const radius = base * (1.32 + chargeA * 0.28);
+          fxDrawShockwave(ctx, cx, cy, radius, '255,241,174', chargeA * 0.58, 2.8 + chargeA * 2, t * 0.003, 4);
+          fxDrawGlow(ctx, cx, cy, base * (2.2 + chargeA * 1.2), '255,255,240', chargeA * 0.78);
+        }
+      }
+
+      function fxDrawReveal(ctx, w, h, t, state) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const unit = Math.min(w, h);
+        const impact = 900;
+        const age = t - impact;
+        fxDrawRevealCharge(ctx, w, h, t, state);
+        if (age < 0) return;
+        const flashP = fxClamp(age / 520);
+        const flashA = Math.pow(1 - flashP, 3);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        if (flashA > 0) {
+          const radius = unit * (0.08 + fxEaseOutQuint(flashP) * 0.92);
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          grad.addColorStop(0, `rgba(255,255,255,${flashA})`);
+          grad.addColorStop(0.11, `rgba(255,250,224,${flashA * 0.98})`);
+          grad.addColorStop(0.3, `rgba(255,218,121,${flashA * 0.76})`);
+          grad.addColorStop(0.58, `rgba(255,151,45,${flashA * 0.28})`);
+          grad.addColorStop(1, 'rgba(255,109,42,0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+          if (age < 110) {
+            ctx.fillStyle = `rgba(255,252,235,${Math.pow(1 - age / 110, 2) * 0.34})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+          fxDrawGlow(ctx, cx, cy, unit * (0.3 + flashP * 0.5), '255,248,210', flashA);
+        }
+        for (const d of state.dust) {
+          const p = (age - d.delay) / d.life;
+          if (p < 0 || p > 1) continue;
+          const tt = d.life / 1000 * p;
+          const travel = (1 - Math.exp(-1.0 * tt)) / 1.0;
+          const a = d.angle + d.curl * age;
+          const r = unit * (0.03 + d.speed * travel);
+          const alpha = Math.sin(Math.PI * p) * d.alpha;
+          fxDrawGlow(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, unit * d.size * (0.55 + fxEaseOutCubic(p) * 2.1), d.rgb, alpha);
+        }
+        for (const p of state.swirls) {
+          const local = age - p.delay;
+          if (local < 0 || local > p.life) continue;
+          const q = local / p.life;
+          const alpha = Math.pow(1 - q, 1.35) * 0.68;
+          const endR = unit * p.reach * fxEaseOutCubic(q);
+          const startR = unit * 0.025;
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i <= 28; i++) {
+            const u = i / 28;
+            const rr = fxMix(startR, endR, Math.pow(u, 0.82));
+            const a = p.angle + p.turn * q * u;
+            const x = cx + Math.cos(a) * rr;
+            const y = cy + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${p.rgb},${alpha})`;
+          ctx.lineWidth = p.width * (1 - q * 0.4);
+          ctx.lineCap = 'round';
+          ctx.shadowColor = `rgba(${p.rgb},${alpha})`;
+          ctx.shadowBlur = 18;
+          ctx.stroke();
+          ctx.restore();
+        }
+        state.rings.forEach((ring, i) => {
+          const p = (age - ring.delay) / ring.life;
+          if (p < 0 || p > 1) return;
+          const radius = unit * (0.045 + ring.max * fxEaseOutCubic(p));
+          fxDrawShockwave(ctx, cx, cy, radius, ring.rgb, Math.pow(1 - p, 1.72) * 0.9, ring.width * (1 - p * 0.5), i * 2.1 + 1, 3);
+        });
+        fxDrawBolts(ctx, cx, cy, unit, age, state.bolts, '255,224,128', 0.95);
+        for (const shard of state.shards) {
+          const local = age - shard.delay;
+          if (local < 0 || local > shard.life) continue;
+          const tt = local / 1000;
+          const travel = (1 - Math.exp(-shard.drag * tt)) / shard.drag;
+          const speed = unit * shard.speed;
+          const x = cx + Math.cos(shard.angle) * speed * travel;
+          const y = cy + Math.sin(shard.angle) * speed * travel + 126 * tt * tt;
+          const alpha = Math.pow(1 - local / shard.life, 1.15);
+          fxDrawShard(ctx, x, y, shard.size * (0.7 + (1 - local / shard.life) * 0.34), shard.rotation + shard.spin * tt, alpha, shard);
+        }
+        for (const p of state.radialStreaks) {
+          const local = age - p.delay;
+          if (local < 0 || local > p.life) continue;
+          const tt = local / 1000;
+          const travel = (1 - Math.exp(-p.drag * tt)) / p.drag;
+          const speed = unit * p.speed;
+          const vx = Math.cos(p.angle) * speed;
+          const vy = Math.sin(p.angle) * speed;
+          const x = cx + vx * travel;
+          const y = cy + vy * travel + 46 * tt * tt;
+          const alpha = Math.pow(1 - local / p.life, 1.35);
+          fxDrawJet(ctx, x, y, vx, vy, p.size, p.rgb, alpha, p.streak);
+        }
+        for (const p of state.parts) {
+          const local = age - p.delay;
+          if (local < 0 || local > p.life) continue;
+          const tt = local / 1000;
+          const travel = (1 - Math.exp(-p.drag * tt)) / p.drag;
+          const speed = unit * p.speed;
+          const vx = Math.cos(p.angle) * speed;
+          const vy = Math.sin(p.angle) * speed;
+          const x = cx + vx * travel;
+          const y = cy + vy * travel + 68 * tt * tt;
+          const alpha = Math.pow(1 - local / p.life, 1.48);
+          const twinkle = 0.8 + 0.2 * Math.sin(local * 0.043 + p.startOffset);
+          fxDrawJet(ctx, x, y, vx, vy, p.size, p.rgb, alpha * twinkle, p.streak);
+        }
+        for (const g of state.glitter) {
+          const local = age - g.delay;
+          if (local < 0 || local > g.life) continue;
+          const tt = local / 1000;
+          const travel = (1 - Math.exp(-g.drag * tt)) / g.drag;
+          const r = unit * g.speed * travel;
+          const x = cx + Math.cos(g.angle) * r;
+          const y = cy + Math.sin(g.angle) * r + 28 * tt * tt;
+          const lifeA = Math.pow(1 - local / g.life, 1.25);
+          const twinkle = 0.3 + Math.pow(0.5 + 0.5 * Math.sin(local * g.frequency + g.phase), 3) * 0.7;
+          const alpha = lifeA * twinkle;
+          fxDrawGlow(ctx, x, y, g.size * 4.5, g.rgb, alpha * 0.76);
+          ctx.save();
+          ctx.strokeStyle = `rgba(255,250,226,${alpha * 0.72})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(x - g.size * 2.2, y);
+          ctx.lineTo(x + g.size * 2.2, y);
+          ctx.moveTo(x, y - g.size * 2.2);
+          ctx.lineTo(x, y + g.size * 2.2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        const flareA = Math.pow(1 - fxClamp(age / 690), 2);
+        if (flareA > 0) fxDrawFlare(ctx, cx, cy, Math.min(w * 0.58, unit * 0.94), '255,224,128', flareA);
+        ctx.restore();
+      }
+
+      function fxShake(mode, t, w, h) {
+        const unit = Math.min(w, h);
+        let amp = 0;
+        if (mode === 'clash') {
+          const age = t - 560;
+          if (age >= 0 && age < 650) amp = unit * 0.013 * Math.exp(-age / 135);
+        } else {
+          if (t > 700 && t < 900) amp = unit * 0.0018 * fxClamp((t - 700) / 200);
+          const age = t - 900;
+          if (age >= 0 && age < 780) amp = Math.max(amp, unit * 0.012 * Math.exp(-age / 190));
+        }
+        return [
+          (Math.sin(t * 0.31) * 0.68 + Math.sin(t * 0.73) * 0.32) * amp,
+          (Math.cos(t * 0.27) * 0.62 + Math.sin(t * 0.61) * 0.38) * amp
+        ];
+      }
+
+      function runFxScene(overlay, mode, duration, draw) {
+        const previous = FX_RUNS.get(overlay);
+        if (previous) previous.stop(false);
+        const canvas = overlay.querySelector('.fx-canvas');
+        const ctx = canvas.getContext('2d');
+        const state = mode === 'clash' ? fxBuildClashState() : fxBuildRevealState();
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let raf = 0;
+        let finished = false;
+        const fit = () => {
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+          const nextW = Math.max(1, window.innerWidth);
+          const nextH = Math.max(1, window.innerHeight);
+          if (!width || canvas.width !== Math.round(nextW * nextDpr) || canvas.height !== Math.round(nextH * nextDpr)) {
+            width = nextW;
+            height = nextH;
+            dpr = nextDpr;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+          }
+        };
+        fit();
+        const paint = t => {
+          fit();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+          const [sx, sy] = fxShake(mode, t, width, height);
+          ctx.save();
+          ctx.translate(sx, sy);
+          if (mode === 'clash') fxDrawClash(ctx, width, height, t, state);
+          else fxDrawReveal(ctx, width, height, t, state);
+          ctx.restore();
+        };
+        overlay.classList.remove('play', 'fx-static');
+        void overlay.offsetWidth;
+        overlay.classList.add('play');
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+          overlay.classList.add('fx-static');
+          paint(mode === 'clash' ? 545 : 870);
+          return new Promise(resolve => {
+            const stop = (clear = true) => {
+              if (finished) return;
+              finished = true;
+              clearTimeout(timer);
+              overlay.classList.remove('play', 'fx-static');
+              if (clear) ctx.clearRect(0, 0, canvas.width, canvas.height);
+              resolve();
+            };
+            const timer = setTimeout(() => stop(), mode === 'clash' ? 520 : 650);
+            FX_RUNS.set(overlay, { stop });
+          });
+        }
+        return new Promise(resolve => {
+          const t0 = performance.now();
+          const stop = (clear = true) => {
+            if (finished) return;
+            finished = true;
+            cancelAnimationFrame(raf);
+            overlay.classList.remove('play', 'fx-static');
+            if (clear) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            resolve();
+          };
+          FX_RUNS.set(overlay, { stop });
+          const frame = now => {
+            if (finished) return;
+            const t = now - t0;
+            paint(t);
+            if (t < duration) raf = requestAnimationFrame(frame);
+            else stop();
+          };
+          paint(0);
+          raf = requestAnimationFrame(frame);
+        });
+      }
+
+      function playClashFx() {
+        sfxBladeClash();
+        return runFxScene(el('clashFx'), 'clash', 1680, fxDrawClash);
+      }
+
+      function playShatterFx() {
+        sfxShatter();
+        return runFxScene(el('shatterFx'), 'reveal', 2020, fxDrawReveal);
+      }
+
+      function pulseArenaJoin(side, model) {
+        const heads = side === 'M' ? ['A', 'B'] : [side];
+        heads.forEach(s => {
+          const head = el('paneHead' + s);
+          if (!head) return;
+          head.classList.remove('join-hit');
+          void head.offsetWidth;
+          head.classList.add('join-hit');
+          setTimeout(() => head.classList.remove('join-hit'), 1000);
+        });
+        let cx = window.innerWidth * 0.6;
+        let cy = 140;
+        let labelTop = 200;
+        if (side === 'M') {
+          const arena = document.querySelector('.arena');
+          if (arena) {
+            const r = arena.getBoundingClientRect();
+            cx = r.left + r.width / 2;
+            cy = r.top + Math.min(r.height * 0.42, 190);
+            labelTop = cy + 78;
+          }
+        } else {
+          const head = el('paneHead' + side);
+          if (head) {
+            const rect = head.getBoundingClientRect();
+            cx = rect.left + rect.width / 2;
+            cy = rect.top + rect.height / 2;
+            labelTop = rect.bottom + 12;
+          }
+        }
+        const burst = document.createElement('span');
+        burst.className = `join-burst side-${side}`;
+        burst.style.left = `${cx}px`;
+        burst.style.top = `${cy}px`;
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1050);
+        const label = document.createElement('div');
+        label.className = `join-label side-${side}`;
+        label.textContent = side === 'M'
+          ? `✨ ${model.emoji || '🤖'} ${model.name} 已加入双盲擂台 · 开场随机站位`
+          : `✨ ${model.emoji || '🤖'} ${model.name} 加入${side === 'A' ? '左 α 擂台' : '右 β 擂台'}`;
+        label.style.left = `${cx}px`;
+        label.style.top = `${labelTop}px`;
+        document.body.appendChild(label);
+        setTimeout(() => label.remove(), 2300);
+        sfxJoinLand();
+      }
+
+      function sfxJoinLand() {
+        beep(240, 0.09, 'sine', 0.05);
+        setTimeout(() => beep(880, 0.08, 'triangle', 0.045), 45);
+        setTimeout(() => beep(1318.5, 0.15, 'sine', 0.038), 110);
+      }
+
+      function playJoinArenaFx(fromRect, toRect, model, side) {
+        const colors = { A: '#00e5ff', B: '#ff3d9a', M: '#ffca45' };
+        const color = colors[side] || colors.A;
+        const emblem = document.createElement('div');
+        emblem.className = `join-emblem side-${side}`;
+        emblem.style.opacity = '0';
+        emblem.innerHTML = `
+          <div class="je-aura"></div>
+          <div class="je-ring je-ring-1"></div>
+          <div class="je-ring je-ring-2"></div>
+          <div class="je-core"><span class="je-emoji">${esc(model.emoji || '🤖')}</span></div>`;
+        const startX = fromRect.left + fromRect.width / 2;
+        const startY = fromRect.top + fromRect.height / 2;
+        const endX = toRect ? toRect.left + toRect.width / 2 : window.innerWidth * 0.6;
+        const endY = toRect ? toRect.top + toRect.height / 2 : 140;
+        emblem.style.left = `${startX}px`;
+        emblem.style.top = `${startY}px`;
+        document.body.appendChild(emblem);
+
+        const duration = 800;
+        const dx = endX - startX;
+        const dy = endY - startY;
+        // 二次贝塞尔弧线：单条连续曲线 + 正弦缓动，逐帧计算，避免分段关键帧造成的顿挫
+        const ctrlX = startX + dx * 0.5;
+        const ctrlY = Math.max(40, Math.min(startY, endY) - 140);
+        const easeInOutSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
+
+        let rafId = 0;
+        let lastMote = 0;
+        let finished = false;
+        const t0 = performance.now();
+
+        const spawnMote = (x, y) => {
+          const mote = document.createElement('span');
+          mote.className = 'join-mote';
+          mote.style.left = `${x.toFixed(1)}px`;
+          mote.style.top = `${y.toFixed(1)}px`;
+          mote.style.setProperty('--mc', color);
+          mote.style.setProperty('--mdx', `${(Math.random() * 44 - 22).toFixed(0)}px`);
+          mote.style.setProperty('--mdy', `${(Math.random() * 44 - 12).toFixed(0)}px`);
+          document.body.appendChild(mote);
+          setTimeout(() => mote.remove(), 900);
+        };
+
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          cancelAnimationFrame(rafId);
+          emblem.remove();
+          pulseArenaJoin(side, model);
+        };
+
+        const frame = now => {
+          const r = Math.max(0, Math.min(1, (now - t0) / duration));
+          const p = easeInOutSine(r);
+          const inv = 1 - p;
+          const x = inv * inv * startX + 2 * inv * p * ctrlX + p * p * endX;
+          const y = inv * inv * startY + 2 * inv * p * ctrlY + p * p * endY;
+          // 飞行全程由小逐渐变大，到落位时达到最大
+          const scale = 0.2 + 1.0 * p;
+          const opacity = r < 0.1 ? r / 0.1 : (r > 0.95 ? Math.max(0.05, 1 - (r - 0.95) / 0.05) : 1);
+          const rot = Math.sin(r * Math.PI * 1.3) * 5 * (1 - r * 0.35);
+          emblem.style.transform = `translate(-50%, -50%) translate3d(${(x - startX).toFixed(2)}px, ${(y - startY).toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+          emblem.style.opacity = opacity.toFixed(3);
+          if (now - lastMote >= 55 && r < 0.92) {
+            lastMote = now;
+            spawnMote(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26);
+          }
+          if (r < 1) rafId = requestAnimationFrame(frame);
+          else finish();
+        };
+
+        beep(420, 0.12, 'sine', 0.032);
+        setTimeout(() => beep(760, 0.1, 'triangle', 0.028), 180);
+        rafId = requestAnimationFrame(frame);
+      }
+
       const VERDICT_LABEL = { exact: '✅ 精确命中', vendor: '🟡 仅中厂商', miss: '❌ 未猜中' };
       const FW_COLORS = ['#ffca45', '#ffe08a', '#ff8a4c', '#ffd166', '#ff6bd6'];
 
       // 获胜卡片内的烟花特效层（纯 CSS 动画，随机生成多组烟花）
       function buildFireworksFx() {
         let html = '<div class="fx-layer fx-fw" aria-hidden="true">';
-        for (let i = 0; i < 3; i++) {
-          const x = (63 + Math.random() * 24).toFixed(1);
-          const y = (10 + Math.random() * 20).toFixed(1);
+        for (let i = 0; i < 7; i++) {
+          const x = (10 + Math.random() * 78).toFixed(1);
+          const y = (8 + Math.random() * 46).toFixed(1);
           const color = FW_COLORS[(i + Math.floor(Math.random() * 2)) % FW_COLORS.length];
-          const delay = (i * 0.55 + Math.random() * 0.2).toFixed(2);
-          const cycle = (2.4 + Math.random() * 0.5).toFixed(2);
+          const delay = (i * 0.38 + Math.random() * 0.2).toFixed(2);
+          const cycle = (2.2 + Math.random() * 0.7).toFixed(2);
           html += `<span class="fx-ring" style="--x:${x}%;--y:${y}%;--c:${color};--delay:${delay}s;--cycle:${cycle}s"></span>`;
-          for (let j = 0; j < 8; j++) {
-            const ang = (Math.PI * 2 * j) / 8 + Math.random() * 0.35;
-            const dist = 10 + Math.random() * 14;
+          const sparks = 12 + Math.floor(Math.random() * 5);
+          for (let j = 0; j < sparks; j++) {
+            const ang = (Math.PI * 2 * j) / sparks + Math.random() * 0.3;
+            const dist = 16 + Math.random() * 28;
             const dx = (Math.cos(ang) * dist).toFixed(1);
             const dy = (Math.sin(ang) * dist).toFixed(1);
             html += `<span class="fx-spark" style="--x:${x}%;--y:${y}%;--dx:${dx}px;--dy:${dy}px;--c:${color};--delay:${delay}s;--cycle:${cycle}s"></span>`;
@@ -2304,7 +3996,8 @@
           match.roundNum = history.length + 1;
           const ready = models.filter(m => m.mode === 'demo' || m.hasKey);
           selectedIds = (ready.length >= 2 ? ready : models).slice(0, 2).map(m => m.id);
-          el('srvStatus').textContent = '🐍 Python 后端已连接';
+          syncManualSlotsFromSelection(true);
+          el('srvStatus').textContent = '🐍 已连接';
           el('srvStatus').classList.remove('err');
           renderModels();
           renderArenaHeaders();
@@ -2317,6 +4010,25 @@
         }
       }
 
+      function syncManualSlotsFromSelection(resetCursor = false) {
+        manualSlots = {
+          A: selectedIds[0] || null,
+          B: selectedIds[1] || null
+        };
+        if (resetCursor) manualReplaceSide = 'A';
+      }
+
+      function syncSelectionFromManualSlots() {
+        selectedIds = [manualSlots.A, manualSlots.B].filter(Boolean);
+      }
+
+      function selectionIndexFor(id, isBlind) {
+        if (isBlind) return selectedIds.indexOf(id);
+        if (manualSlots.A === id) return 0;
+        if (manualSlots.B === id) return 1;
+        return -1;
+      }
+
       function renderModels() {
         const list = el('modelList');
         el('modelCount').textContent = models.length;
@@ -2325,7 +4037,7 @@
         el('pickStatus').textContent = `已选 ${selectedIds.length} / 2 参战`;
 
         list.innerHTML = models.map(m => {
-          const idx = selectedIds.indexOf(m.id);
+          const idx = selectionIndexFor(m.id, isBlind);
           const sel = idx !== -1;
           const cls = sel ? (isBlind ? 'selected' : (idx === 0 ? 'selected' : 'selected selected-b')) : '';
           const selBadge = sel
@@ -2336,8 +4048,9 @@
             ? `<span class="badge badge-demo">演示</span>`
             : (m.hasKey || isLocal ? `<span class="badge badge-api">${esc((m.protocol || 'openai').toUpperCase())}</span>` : `<span class="badge badge-warn">缺Key</span>`);
           return `
-        <div class="model-card ${cls}" data-id="${esc(m.id)}">
+        <div class="model-card ${cls}" data-id="${esc(m.id)}" draggable="true">
           <div class="mc-top">
+            <span class="mc-drag" title="拖动调整显示顺序">⋮⋮</span>
             <div class="mc-avatar" style="background:${m.color}22;border-color:${m.color}88">${esc(m.emoji || '🤖')}</div>
             <div class="mc-info">
               <div class="mc-name">${esc(m.name)}</div>
@@ -2354,21 +4067,119 @@
         </div>`;
         }).join('');
 
+        let dragId = null;
         list.querySelectorAll('.model-card').forEach(card => {
           card.addEventListener('click', e => {
-            if (e.target.closest('button')) return;
+            if (e.target.closest('button') || e.target.closest('.mc-drag')) return;
+            if (startingMatch) return;
             const id = card.dataset.id;
             if (['running', 'paused', 'accusing'].includes(match.status)) {
               if (confirm('对局进行中，是否重置本局以更换参战模型？')) resetRound();
               else return;
             }
-            if (selectedIds.includes(id)) selectedIds = selectedIds.filter(x => x !== id);
-            else { if (selectedIds.length >= 2) selectedIds.shift(); selectedIds.push(id); }
-            beep(640, 0.05); renderModels();
+            const pickedModel = models.find(x => x.id === id);
+            const isBlindNow = el('optBlind').checked;
+            let targetSide = null;
+
+            if (isBlindNow) {
+              if (selectedIds.includes(id)) {
+                selectedIds = selectedIds.filter(x => x !== id);
+                syncManualSlotsFromSelection();
+              } else {
+                if (selectedIds.length >= 2) selectedIds.shift();
+                selectedIds.push(id);
+                syncManualSlotsFromSelection();
+                targetSide = 'M';
+              }
+            } else {
+              const occupiedSide = manualSlots.A === id ? 'A' : manualSlots.B === id ? 'B' : null;
+              if (occupiedSide) {
+                manualSlots[occupiedSide] = null;
+                manualReplaceSide = occupiedSide;
+              } else {
+                if (!manualSlots.A) targetSide = 'A';
+                else if (!manualSlots.B) targetSide = 'B';
+                else {
+                  targetSide = manualReplaceSide;
+                  manualReplaceSide = targetSide === 'A' ? 'B' : 'A';
+                }
+                manualSlots[targetSide] = id;
+              }
+              syncSelectionFromManualSlots();
+            }
+
+            const fromRect = card.getBoundingClientRect();
+            let toRect = null;
+            if (targetSide === 'M') {
+              const arena = document.querySelector('.arena');
+              if (arena) {
+                const ar = arena.getBoundingClientRect();
+                toRect = { left: ar.left + ar.width / 2, top: ar.top + Math.min(ar.height * 0.42, 190), width: 0, height: 0 };
+              }
+            } else if (targetSide) {
+              const targetHead = el('paneHead' + targetSide);
+              toRect = targetHead ? targetHead.getBoundingClientRect() : null;
+            }
+            beep(640, 0.05);
+            renderModels();
+            renderArenaHeaders();
+            if (pickedModel && targetSide) playJoinArenaFx(fromRect, toRect, pickedModel, targetSide);
+          });
+          card.addEventListener('dragstart', e => {
+            if (e.target.closest('button')) { e.preventDefault(); return; }
+            dragId = card.dataset.id;
+            card.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', dragId);
+          });
+          card.addEventListener('dragend', () => {
+            dragId = null;
+            card.classList.remove('dragging');
+            list.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+          });
+          card.addEventListener('dragover', e => {
+            if (!dragId) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            if (card.dataset.id !== dragId) card.classList.add('drag-over');
+          });
+          card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+          card.addEventListener('drop', e => {
+            e.preventDefault();
+            card.classList.remove('drag-over');
+            const targetId = card.dataset.id;
+            if (!dragId || dragId === targetId) return;
+            const from = models.findIndex(m => m.id === dragId);
+            const to = models.findIndex(m => m.id === targetId);
+            if (from === -1 || to === -1) return;
+            const next = [...models];
+            const [moved] = next.splice(from, 1);
+            next.splice(to, 0, moved);
+            models = next;
+            renderModels();
+            persistModelOrder();
           });
         });
         list.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openModelModal(b.dataset.edit)));
         list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => deleteModel(b.dataset.del)));
+        renderArenaHeaders();
+      }
+
+      async function persistModelOrder() {
+        try {
+          const res = await api('/api/models/reorder', {
+            method: 'POST',
+            body: JSON.stringify({ ids: models.map(m => m.id) })
+          });
+          if (Array.isArray(res.models)) { models = res.models; renderModels(); }
+        } catch (e) {
+          toast('保存顺序失败：' + e.message);
+          try {
+            const res = await api('/api/models');
+            models = res.models || models;
+            renderModels();
+          } catch { }
+        }
       }
 
       async function deleteModel(id) {
@@ -2378,6 +4189,7 @@
           const res = await api(`/api/models/${encodeURIComponent(id)}`, { method: 'DELETE' });
           models = res.models;
           selectedIds = selectedIds.filter(x => x !== id);
+          syncManualSlotsFromSelection();
           renderModels();
           toast('已删除');
         } catch (e) { toast(e.message); }
@@ -2483,9 +4295,13 @@
 
       function renderArenaHeaders() {
         const rec = match.revealedRecord;
+        const blindMode = match.matchId ? !!match.blind : !!el('optBlind').checked;
         ['A', 'B'].forEach(side => {
           const av = el('avatar' + side), nm = el('name' + side), sub = el('sub' + side), head = el('paneHead' + side);
           const lk = el('leak' + side);
+          const knownFighter = !blindMode
+            ? ((match.fighters && match.fighters[side]) || (!match.matchId ? models.find(m => m.id === manualSlots[side]) : null))
+            : null;
           if (match.leaks[side] > 0) { lk.style.display = ''; lk.textContent = `泄密 ${match.leaks[side]}`; }
           else lk.style.display = 'none';
 
@@ -2499,6 +4315,14 @@
             nm.textContent = m.name;
             const vTxt = m.verdict === 'exact' ? '✅ 命中' : m.verdict === 'vendor' ? '🟡 中厂' : '❌ 猜偏';
             sub.textContent = `${m.vendor} · ${m.modelId} · ${vTxt}`;
+          } else if (knownFighter) {
+            head.classList.remove('revealed');
+            av.textContent = knownFighter.emoji || '🤖';
+            av.style.background = `${knownFighter.color || '#6b7cff'}30`;
+            av.style.borderColor = knownFighter.color || '#6b7cff';
+            av.style.color = '#fff';
+            nm.textContent = knownFighter.name || '未命名模型';
+            sub.textContent = `明选 ${side} 位 · ${knownFighter.vendor || '未知厂商'} · ${knownFighter.modelId || '—'}`;
           } else {
             head.classList.remove('revealed');
             av.textContent = side === 'A' ? 'α' : 'β';
@@ -2595,8 +4419,8 @@
             html: `<div class="msg-head"><span>🔐 最终盲猜指认</span><span>${locked ? '待揭晓' : `${acc.confidence}% · ${(item.ms / 1000).toFixed(1)}s`}</span></div>
           <div class="accuse-secret">
             <div><strong>指认对手：</strong><span style="color:var(--gold);font-weight:800">${esc(acc.guess)}</span></div>
-            <div style="font-size:11.5px;color:#dbe6ff;margin-top:3px"><strong>依据：</strong>${esc(acc.evidence)}</div>
-            ${item.text ? `<div style="margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.12);font-size:12px">“${esc(item.text)}”</div>` : ''}
+            <div style="font-size:12.5px;color:#dbe6ff;margin-top:3px"><strong>依据：</strong>${esc(acc.evidence)}</div>
+            ${item.text ? `<div style="margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.12);font-size:13px">“${esc(item.text)}”</div>` : ''}
           </div>`
           };
         }
@@ -2691,9 +4515,9 @@
               cache.clear();
               box.dataset.state = 'empty';
               box.innerHTML = `<div class="empty-state">
-            <div style="font-size:32px;opacity:.6">${side === 'A' ? '🎭' : '🕵️'}</div>
-            <div style="font-size:13px;font-weight:700;color:#c9d8f8">${side === 'A' ? '代号 α · 幻影' : '代号 β · 幽灵'}</div>
-            <div style="font-size:11.5px;max-width:220px">左侧选择 2 个模型，下方点击「发送并开始对战」。全程服务端加密，实时 SSE 流式对抗！</div>
+            <div style="font-size:33px;opacity:.6">${side === 'A' ? '🎭' : '🕵️'}</div>
+            <div style="font-size:14px;font-weight:700;color:#c9d8f8">${side === 'A' ? '代号 α · 幻影' : '代号 β · 幽灵'}</div>
+            <div style="font-size:12.5px;max-width:220px">左侧选择 2 个模型，下方点击「开始对战」。全程服务端加密，实时 SSE 流式对抗！</div>
           </div>`;
             }
             return;
@@ -2920,18 +4744,30 @@
       }
 
       async function startMatch() {
+        if (startingMatch) return;
         if (selectedIds.length !== 2) { toast('请在左侧选择正好 2 个模型参战'); return; }
+        const pickedIds = [...selectedIds];
+        if (pickedIds[0] === pickedIds[1]) { toast('左右窗口需要选择两个不同模型'); return; }
+        const blindMode = el('optBlind').checked;
+        const localFighters = blindMode ? null : {
+          A: models.find(m => m.id === pickedIds[0]) || null,
+          B: models.find(m => m.id === pickedIds[1]) || null
+        };
         const promptText = el('hostPrompt').value.trim() || PRESET_PROMPTS.standard;
         el('hostPrompt').value = promptText;
+        startingMatch = true;
+        el('btnStart').disabled = true;
         try {
           const res = await api('/api/match/start', {
             method: 'POST',
-            body: JSON.stringify({ selectedIds, blind: el('optBlind').checked })
+            body: JSON.stringify({ selectedIds: pickedIds, blind: blindMode })
           });
           match = createEmptyMatch();
           match.matchId = res.matchId;
           match.roundNum = res.roundNum;
           match.modes = res.modes;
+          match.blind = res.blind ?? blindMode;
+          match.fighters = match.blind ? null : (res.fighters || localFighters);
           match.status = 'running';
           match.openingPrompt = promptText;
           ['A', 'B'].forEach(s => {
@@ -2946,8 +4782,14 @@
           renderFeeds();
           updateUIStatus();
           beep(440, 0.08); setTimeout(() => beep(660, 0.12), 90);
-          runLoop();
-        } catch (e) { toast(e.message); }
+          await playClashFx();
+          if (match.status === 'running') runLoop();
+        } catch (e) {
+          toast(e.message);
+        } finally {
+          startingMatch = false;
+          el('btnStart').disabled = false;
+        }
       }
 
       async function runLoop() {
@@ -3023,7 +4865,7 @@
       }
 
       async function accuseOneSide(side) {
-        const accusePrompt = `【最终盲猜指认阶段】\n多轮对话已结束！请在互不可见的情况下独立锁定对手的真实身份。\n严格输出：\n<thought>你的最终排查过程</thought>\n一句简短结语\n<accusation>{"guess":"候选池中的模型名","confidence":80,"evidence":"最核心的1~2个破绽依据"}</accusation>`;
+        const accusePrompt = `【最终盲猜指认阶段】\n多轮对话已结束！请在互不可见的情况下独立锁定对手的真实身份。\n请直接给出一句简短结语，并严格输出：\n<accusation>{"guess":"候选池中的模型名","confidence":80,"evidence":"最核心的1~2个破绽依据"}</accusation>`;
         match.logs[side] = match.logs[side].filter(x => x.kind !== 'streaming' && !x.retrySide);
         match.accuseRetrying[side] = true;
         try {
@@ -3031,7 +4873,7 @@
           const accSeq = takeStreamSeq(match.logs[side]);
           match.logs[side] = match.logs[side].filter(x => x.kind !== 'streaming');
           const acc = done.accusation || { guess: '未指认', confidence: 50, evidence: done.thought || '' };
-          logItem(side, { kind: 'accuse', acc, text: done.publicText, ms: done.ms }, accSeq);
+          logItem(side, { kind: 'accuse', acc, text: done.publicText, thought: done.thought, ms: done.ms }, accSeq);
           el('state' + side).textContent = '已锁定 🔒';
           el('state' + side).className = 'status-chip ok';
           return true;
@@ -3075,23 +4917,41 @@
         else toast('⚠️ 有一方指认失败，可在对应窗口点「↻ 重试此方指认」或直接揭晓');
       }
 
+      let revealAnimating = false;
       async function revealIdentities() {
         try {
+          let justRevealed = false;
           if (match.status === 'ready_reveal') {
-            const res = await api('/api/match/reveal', {
-              method: 'POST',
-              body: JSON.stringify({ matchId: match.matchId, roundsUsed: Math.max(1, Math.ceil(match.turn / 2)), maxRounds: match.maxRounds })
-            });
+            if (revealAnimating) return;
+            revealAnimating = true;
+            const revealMatchId = match.matchId;
+            let res;
+            try {
+              res = await api('/api/match/reveal', {
+                method: 'POST',
+                body: JSON.stringify({
+                  matchId: match.matchId,
+                  roundsUsed: Math.max(1, Math.ceil(match.turn / 2)),
+                  maxRounds: match.maxRounds,
+                  transcript: buildCurrentTranscriptEvents(true)
+                })
+              });
+              await playShatterFx();
+            } finally {
+              revealAnimating = false;
+            }
+            if (match.matchId !== revealMatchId) return;
             match.revealedRecord = res.record;
             history = res.history;
             match.status = 'revealed';
             renderArenaHeaders();
             renderFeeds();
             updateUIStatus();
-            sfxReveal();
+            justRevealed = true;
           }
           renderRevealModal();
           el('modalReveal').classList.add('open');
+          if (justRevealed) sfxReveal();
         } catch (e) { toast(e.message); }
       }
 
@@ -3100,8 +4960,8 @@
         if (!rec) return;
         const w = rec.A.score > rec.B.score ? 'A' : rec.B.score > rec.A.score ? 'B' : 'draw';
         const banner = w === 'draw'
-          ? `<div style="text-align:center;font-size:15px;font-weight:800;color:var(--cyan);padding:4px 0">⚖️ 本局平局（${rec.A.score} : ${rec.B.score}）</div>`
-          : `<div style="text-align:center;font-size:16px;font-weight:900;color:var(--gold);padding:4px 0">🏆 本局胜者：${esc(rec[w].emoji)} ${esc(rec[w].name)}（${rec.A.score} : ${rec.B.score}）</div>`;
+          ? `<div style="text-align:center;font-size:16px;font-weight:800;color:var(--cyan);padding:4px 0">⚖️ 本局平局（${rec.A.score} : ${rec.B.score}）</div>`
+          : `<div style="text-align:center;font-size:17px;font-weight:900;color:var(--gold);padding:4px 0">🏆 本局胜者：${esc(rec[w].emoji)} ${esc(rec[w].name)}（${rec.A.score} : ${rec.B.score}）</div>`;
 
         const cards = ['A', 'B'].map(side => {
           const m = rec[side], opp = rec[side === 'A' ? 'B' : 'A'], sd = m.scoreDetail;
@@ -3112,18 +4972,18 @@
         <div class="reveal-card ${outcome}">
           ${fx}
           <div class="reveal-top">
-            <div style="font-size:11px;font-weight:700;color:${side === 'A' ? 'var(--cyan)' : 'var(--pink)'}">${side === 'A' ? '左侧窗口 · 原 α 幻影' : '右侧窗口 · 原 β 幽灵'}</div>
+            <div style="font-size:12px;font-weight:700;color:${side === 'A' ? 'var(--cyan)' : 'var(--pink)'}">${side === 'A' ? '左侧窗口 · 原 α 幻影' : '右侧窗口 · 原 β 幽灵'}</div>
             <div class="reveal-result ${outcome}">${resultLabel}</div>
           </div>
           <div class="reveal-hero">
             <div class="reveal-emoji" style="background:${m.color}28;border-color:${m.color}">${esc(m.emoji)}</div>
-            <div><div style="font-size:16px;font-weight:800">${esc(m.name)}</div><div style="font-size:11px;color:var(--muted)">${esc(m.vendor)} · ${esc(m.modelId)}</div></div>
+            <div><div style="font-size:17px;font-weight:800">${esc(m.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(m.vendor)} · ${esc(m.modelId)}</div></div>
             <div class="reveal-score">${m.score}</div>
           </div>
-          <div style="font-size:12px;background:rgba(0,0,0,0.22);padding:8px 9px;border-radius:8px">
+          <div style="font-size:13px;background:rgba(0,0,0,0.22);padding:8px 9px;border-radius:8px">
             <div>它指认对手：<strong style="color:var(--gold)">${esc(m.guess)}</strong>（${m.confidence}%）</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px">对手真实身份：${esc(opp.name)}（${esc(opp.vendor)}）</div>
-            <div style="font-size:11px;margin-top:3px">指认判定：<strong>${VERDICT_LABEL[m.verdict] || '—'}</strong></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">对手真实身份：${esc(opp.name)}（${esc(opp.vendor)}）</div>
+            <div style="font-size:12px;margin-top:3px">指认判定：<strong>${VERDICT_LABEL[m.verdict] || '—'}</strong></div>
           </div>
           <div class="judge-btns">
             <button class="btn btn-sm ${m.verdict === 'exact' ? 'active' : ''}" data-judge="${side}:exact">✅ 精确命中</button>
@@ -3197,35 +5057,228 @@
       </tr>`).join('')}</tbody></table>` : `<div style="text-align:center;color:var(--muted);padding:28px">暂无历史明细。</div>`;
       }
 
-      function exportReport() {
-        if (!match.logs.A.length && !match.logs.B.length) { toast('暂无对话可导出'); return; }
+      function timestampForFile() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+      }
+
+      function downloadTextFile(filename, text, mime) {
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function pickModelSummary(sideRec) {
+        if (!sideRec) return {};
+        return {
+          id: sideRec.id, name: sideRec.name, vendor: sideRec.vendor, modelId: sideRec.modelId,
+          emoji: sideRec.emoji, guess: sideRec.guess, confidence: sideRec.confidence,
+          evidence: sideRec.evidence, verdict: sideRec.verdict, leaks: sideRec.leaks,
+          score: sideRec.score, scoreDetail: sideRec.scoreDetail
+        };
+      }
+
+      // 把当前对局按时间线整理为结构化事件；includeThoughts 为 false 时不带任何 thought 字段
+      function buildCurrentTranscriptEvents(includeThoughts) {
         const rec = match.revealedRecord;
-        const lines = [
-          `# AI 幻面擂台 · 第 ${match.roundNum} 局战报`,
-          `- 左侧 α：${rec ? `${rec.A.name} (${rec.A.vendor} · ${rec.A.modelId})` : '【加密未揭晓】'}`,
-          `- 右侧 β：${rec ? `${rec.B.name} (${rec.B.vendor} · ${rec.B.modelId})` : '【加密未揭晓】'}`,
-          `- 回合：${Math.ceil(match.turn / 2)} / ${match.maxRounds}`, ''
+        const speakerOf = side => rec ? rec[side].name : (side === 'A' ? '代号 α · 幻影' : '代号 β · 幽灵');
+        const events = [];
+        for (const { item } of buildTimeline()) {
+          if (!item || item.kind === 'streaming') continue;
+          if (item.kind === 'host') {
+            events.push({ type: 'host', label: item.label || '', text: item.text || '' });
+            continue;
+          }
+          const side = item._side;
+          if (item.kind === 'msg') {
+            const ev = {
+              type: 'message', side, round: item.round, speaker: speakerOf(side),
+              text: item.text || '', leaked: item.leaked || 0, ms: item.ms || 0
+            };
+            if (includeThoughts) ev.thought = item.thought || '';
+            events.push(ev);
+          } else if (item.kind === 'accuse') {
+            const acc = item.acc || {};
+            const ev = {
+              type: 'accusation', side, speaker: speakerOf(side),
+              guess: acc.guess || '未指认', confidence: acc.confidence ?? 0,
+              evidence: acc.evidence || '', text: item.text || '', ms: item.ms || 0
+            };
+            if (includeThoughts) ev.thought = item.thought || '';
+            events.push(ev);
+          } else if (item.kind === 'error') {
+            events.push({ type: 'error', side, text: item.text || '' });
+          }
+        }
+        return events;
+      }
+
+      function stripThoughtsForExport(events, includeThoughts) {
+        return (events || []).map(ev => {
+          const copy = { ...ev };
+          if (!includeThoughts) delete copy.thought;
+          return copy;
+        });
+      }
+
+      function buildCurrentExportDoc(includeThoughts) {
+        const rec = match.revealedRecord;
+        const events = buildCurrentTranscriptEvents(includeThoughts);
+        const models = rec
+          ? { A: pickModelSummary(rec.A), B: pickModelSummary(rec.B) }
+          : {
+            A: { codename: '代号 α · 幻影', revealed: false },
+            B: { codename: '代号 β · 幽灵', revealed: false }
+          };
+        return {
+          schema: 'ai-arena-transcript/v1',
+          exportedAt: new Date().toISOString(),
+          includeThoughts,
+          matches: [{
+            matchId: match.matchId,
+            roundNum: match.roundNum,
+            revealed: !!rec,
+            status: match.status,
+            roundsUsed: Math.max(1, Math.ceil(match.turn / 2)),
+            maxRounds: match.maxRounds,
+            winner: rec ? rec.winner : null,
+            openingPrompt: match.openingPrompt || '',
+            models,
+            events
+          }]
+        };
+      }
+
+      async function buildHistoryExportDoc(includeThoughts) {
+        const matches = [];
+        let missing = 0;
+        for (const h of history) {
+          let events = [];
+          let hasTranscript = false;
+          if (h.hasTranscript) {
+            try {
+              const doc = await api(`/api/transcript/${encodeURIComponent(h.matchId)}`);
+              events = stripThoughtsForExport(Array.isArray(doc.events) ? doc.events : [], includeThoughts);
+              hasTranscript = true;
+            } catch (e) { hasTranscript = false; }
+          }
+          if (!hasTranscript) missing++;
+          matches.push({
+            matchId: h.matchId,
+            roundNum: h.roundNum,
+            time: h.time,
+            revealed: true,
+            roundsUsed: h.roundsUsed,
+            maxRounds: h.maxRounds,
+            winner: h.winner,
+            hasTranscript,
+            models: { A: pickModelSummary(h.A), B: pickModelSummary(h.B) },
+            events
+          });
+        }
+        return {
+          schema: 'ai-arena-transcript/v1',
+          exportedAt: new Date().toISOString(),
+          includeThoughts,
+          matches,
+          missingTranscripts: missing
+        };
+      }
+
+      function transcriptToMarkdown(doc) {
+        const out = [
+          '# AI 幻面擂台 · 聊天记录导出',
+          `- 导出时间：${doc.exportedAt}`,
+          `- 包含思考链：${doc.includeThoughts ? '是' : '否'}`,
+          `- 对局数量：${doc.matches.length}`
         ];
-        const maxLen = Math.max(match.logs.A.length, match.logs.B.length);
-        for (let i = 0; i < maxLen; i++) {
-          for (const s of ['A', 'B']) {
-            const it = match.logs[s][i];
-            if (!it || it.kind === 'streaming') continue;
-            const who = rec ? rec[s].name : (s === 'A' ? '代号 α' : '代号 β');
-            if (it.kind === 'host' && s === 'A') lines.push(`\n> **主持人**：${it.text}\n`);
-            else if (it.kind === 'msg') {
-              lines.push(`**${who} (R${it.round})**：${it.text}`);
-              if (it.thought && (rec || godView)) lines.push(`  - *思考链*：${it.thought}`);
-            } else if (it.kind === 'accuse' && (rec || godView)) {
-              lines.push(`\n**${who} 最终指认**：${it.acc.guess} (${it.acc.confidence}%) — ${it.acc.evidence}`);
+        for (const m of doc.matches) {
+          out.push('\n---\n');
+          out.push(`## 第 ${m.roundNum} 局${m.matchId ? `（${m.matchId}）` : ''}`);
+          if (m.time) out.push(`- 时间：${m.time}`);
+          for (const side of ['A', 'B']) {
+            const mm = (m.models && m.models[side]) || {};
+            const label = side === 'A' ? '左侧 α' : '右侧 β';
+            if (mm.name) {
+              const scoreTxt = mm.score != null ? ` · 得分 ${mm.score}` : '';
+              out.push(`- ${label}：${mm.name}（${mm.vendor || '未知厂商'} · ${mm.modelId || '—'}）${scoreTxt}`);
+            } else {
+              out.push(`- ${label}：${mm.codename || '代号（未揭晓）'}`);
+            }
+          }
+          if (m.roundsUsed != null) out.push(`- 回合：${m.roundsUsed} / ${m.maxRounds || '—'}`);
+          if (m.winner) out.push(`- 胜者：${m.winner}`);
+          out.push('');
+          const events = m.events || [];
+          if (!events.length) {
+            out.push('_该局没有已保存的聊天记录（仅含战绩摘要）。_');
+            continue;
+          }
+          for (const ev of events) {
+            if (ev.type === 'host') {
+              out.push(`> **主持人${ev.label ? ` · ${ev.label}` : ''}**：${ev.text || ''}\n`);
+            } else if (ev.type === 'message') {
+              const meta = [ev.leaked ? `泄密×${ev.leaked}` : '', ev.ms ? `${(ev.ms / 1000).toFixed(1)}s` : ''].filter(Boolean).join(' · ');
+              out.push(`**${ev.speaker || ev.side} [${ev.side}]（R${ev.round ?? '?'}）**${meta ? ` · ${meta}` : ''}：${ev.text || ''}`);
+              if (ev.thought) out.push(`  - *思考链*：${String(ev.thought).replace(/\n/g, '\n    ')}`);
+              out.push('');
+            } else if (ev.type === 'accusation') {
+              out.push(`**${ev.speaker || ev.side} [${ev.side}] 最终指认**：${ev.guess || '未指认'}（${ev.confidence ?? '?'}%）— ${ev.evidence || ''}`);
+              if (ev.text) out.push(`  - 结语：${ev.text}`);
+              if (ev.thought) out.push(`  - *思考链*：${String(ev.thought).replace(/\n/g, '\n    ')}`);
+              out.push('');
+            } else if (ev.type === 'error') {
+              out.push(`> ⚠️ 调用失败：${ev.text || ''}\n`);
             }
           }
         }
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }));
-        a.download = `AI幻面擂台_第${match.roundNum}局.md`;
-        a.click();
-        toast('已导出 Markdown 战报');
+        return out.join('\n');
+      }
+
+      function openExportModal() {
+        const currentHas = buildTimeline().some(({ item }) => item && item.kind !== 'streaming');
+        el('expScope').value = currentHas || !history.length ? 'current' : 'all';
+        const oldCount = history.filter(h => !h.hasTranscript).length;
+        el('expHint').textContent = oldCount
+          ? `提示：有 ${oldCount} 局旧对局只保存了战绩摘要，没有聊天正文；从现在起的新对局会在揭晓时完整保存聊天记录（含思考链）。关闭思考链开关后，导出文件不会包含任何思考内容。`
+          : 'JSON 包含对局元信息与按时间排序的事件数组（host / message / accusation），便于脚本分析；关闭思考链开关后，导出文件中不会包含任何思考内容。';
+        el('modalExport').classList.add('open');
+      }
+
+      async function doExport() {
+        const scope = el('expScope').value;
+        const format = el('expFormat').value;
+        const includeThoughts = el('expThoughts').checked;
+        const btn = el('btnDoExport');
+        btn.disabled = true;
+        try {
+          let doc, baseName;
+          if (scope === 'current') {
+            if (!buildTimeline().some(({ item }) => item && item.kind !== 'streaming')) { toast('当前对局暂无聊天记录可导出'); return; }
+            doc = buildCurrentExportDoc(includeThoughts);
+            baseName = `AI幻面擂台_第${match.roundNum}局_聊天记录`;
+          } else {
+            if (!history.length) { toast('暂无历史对局可导出'); return; }
+            doc = await buildHistoryExportDoc(includeThoughts);
+            baseName = `AI幻面擂台_全部对局_聊天记录_${timestampForFile()}`;
+          }
+          if (format === 'json') {
+            downloadTextFile(`${baseName}.json`, JSON.stringify(doc, null, 2), 'application/json;charset=utf-8');
+          } else {
+            downloadTextFile(`${baseName}.md`, transcriptToMarkdown(doc), 'text/markdown;charset=utf-8');
+          }
+          el('modalExport').classList.remove('open');
+          const miss = doc.missingTranscripts || 0;
+          toast(miss ? `已导出（其中 ${miss} 局旧对局无聊天记录，仅含摘要）` : '已导出聊天记录');
+        } catch (e) {
+          toast('导出失败：' + e.message);
+        } finally {
+          btn.disabled = false;
+        }
       }
 
       function isMobile() { return window.innerWidth <= 680; }
@@ -3253,9 +5306,14 @@
         if (['running', 'paused'].includes(match.status) && !confirm('确定重置本局并重新随机抽选？')) return;
         if (['running', 'paused'].includes(match.status)) resetRound();
         selectedIds = [...models].sort(() => Math.random() - 0.5).slice(0, 2).map(m => m.id);
-        beep(720, 0.06); renderModels(); toast('🎲 已随机抽取 2 位参战模型！');
+        syncManualSlotsFromSelection(true);
+        beep(720, 0.06); renderModels(); renderArenaHeaders(); toast('🎲 已随机抽取 2 位参战模型！');
       });
-      el('optBlind').addEventListener('change', renderModels);
+      el('optBlind').addEventListener('change', () => {
+        syncManualSlotsFromSelection(true);
+        renderModels();
+        renderArenaHeaders();
+      });
       el('optDelay').addEventListener('input', e => el('optDelayVal').textContent = parseFloat(e.target.value).toFixed(1) + 's');
       el('optMaxRounds').addEventListener('change', e => {
         const v = parseInt(e.target.value, 10), cur = Math.ceil(match.turn / 2);
@@ -3303,7 +5361,8 @@
         if (match.status !== 'idle' && !confirm('确定重置本局？（已结算战绩会保留在后端）')) return;
         resetRound();
       });
-      el('btnExport').addEventListener('click', exportReport);
+      el('btnExport').addEventListener('click', openExportModal);
+      el('btnDoExport').addEventListener('click', doExport);
       el('btnScoreboard').addEventListener('click', () => { renderScoreboard(); el('modalScore').classList.add('open'); });
       el('btnClearHistory').addEventListener('click', async () => {
         if (!confirm('确定清空后端保存的全部战绩？')) return;
