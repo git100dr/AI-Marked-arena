@@ -8,6 +8,9 @@ data/models.json
 data/history.json
 data/*.bak
 
+# 本地对局记录（仅忽略新增文件，已追踪的历史记录保留）
+data/transcripts/
+
 # Python 缓存
 __pycache__/
 *.py[cod]
